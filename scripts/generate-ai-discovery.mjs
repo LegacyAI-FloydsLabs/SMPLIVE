@@ -82,7 +82,7 @@ function shortSummary(pages) {
     generatedMarker,
     "# Simple Man Plumbing",
     "",
-    "> Residential plumbing for Indianapolis and the Northside, including repair, water-heater, sump-pump, drainage, and home-system work. This reference follows the public demo’s stated services and service areas; an on-site discussion determines the scope of a specific job.",
+    "> Residential plumbing for Indianapolis and the Northside, including repair, water-heater, sump-pump, drainage, and home-system work. This reference follows the services and service areas stated on the website; an on-site discussion determines the scope of a specific job.",
     "",
     "## Contact",
     "",
