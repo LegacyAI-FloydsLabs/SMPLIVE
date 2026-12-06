@@ -95,7 +95,6 @@ html[data-vertical="mobile"] .air-reviews-grid, html[data-vertical="mobile"] .ai
 html[data-vertical="mobile"] .local-wrap, html[data-vertical="mobile"] .air-gallery .pair,
 html[data-vertical="mobile"] .air-pricing .grid, html[data-vertical="mobile"] .air-pricing .head,
 html[data-vertical="mobile"] .air-gallery .head, html[data-vertical="mobile"] .air-foot .wrap,
-html[data-vertical="mobile"] .contact-air form { grid-template-columns: 1fr; gap: 28px; }
 html[data-vertical="mobile"] .air-pricing .cell { border-right: 0; border-bottom: 1px solid var(--line); }
 html[data-vertical="mobile"] .btn { min-height: 48px; width: 100%; justify-content: center; }
 html[data-vertical="mobile"] .ctas { flex-direction: column; align-items: stretch; gap: 12px; }

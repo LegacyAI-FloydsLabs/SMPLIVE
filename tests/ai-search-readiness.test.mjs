@@ -411,34 +411,23 @@ test("detects robots noindex regardless of meta attribute order", () => {
   }
 });
 
-test("contact form preserves the FormSubmit lead-capture contract", async () => {
+test("contact page opens a direct email draft and retires the old receipt page", async () => {
   const html = await readFile(path.join(publicDirectory, "contact.html"), "utf8");
-  const form = /<form\b[^>]*>[\s\S]*?<\/form>/i.exec(html)?.[0] ?? "";
-  assert.ok(form, "contact.html must contain a form");
+  const link = /<a\b[^>]*href="(mailto:[^"]+)"[^>]*>Email your request\b/i.exec(html)?.[1];
+  assert.ok(link, "contact page must provide an email action");
+  const draft = new URL(link.replaceAll("&amp;", "&"));
+  assert.equal(draft.pathname, "service@simplemanplumbing.tech");
+  assert.equal(draft.searchParams.get("subject"), "Plumbing service request");
+  assert.match(draft.searchParams.get("body") ?? "", /Best callback number:\r\nCity or neighborhood:/);
+  assert.match(html, /Add your details and press Send\./);
+  assert.doesNotMatch(html, /formsubmit\.co|<form\b|smp_lead_submitted/i);
 
-  assert.match(form, /action=["']https:\/\/formsubmit\.co\/[^"']+["']/i, "form must post to FormSubmit");
-
-  const hidden = (name) =>
-    new RegExp(`<input\\b(?=[^>]*\\bname=["']${name}["'])[^>]*>`, "i").exec(form)?.[0] ?? "";
-
-  const next = hidden("_next");
-  assert.ok(next, "_next redirect field must be present");
-  assert.match(next, /value=["'][^"']*thanks\.html["']/i, "_next must redirect to thanks.html");
-
-  const captcha = hidden("_captcha");
-  assert.ok(captcha, "_captcha field must be present");
-  assert.match(captcha, /value=["']false["']/i, "_captcha must be false so the interstitial stays off");
-
-  const honey = hidden("_honey");
-  assert.ok(honey, "_honey honeypot field must be present");
-  assert.match(honey, /style=["'][^"']*display:\s*none/i, "_honey must stay visually hidden");
-
-  const target = /value=["']([^"']*thanks\.html)["']/i.exec(next)?.[1] ?? "";
-  assert.ok(target.endsWith("/thanks.html"), `unexpected _next target: ${target}`);
-
-  const phone = /<input\b(?=[^>]*\bid=["']phone["'])[^>]*>/i.exec(form)?.[0] ?? "";
-  assert.ok(phone, "phone field must be present");
-  assert.match(phone, /(?<![\w-])required(?=[\s>=])/i, "phone field must carry the native required attribute, not aria-required or data-required");
+  const config = JSON.parse(await readFile(new URL("../vercel.json", import.meta.url), "utf8"));
+  assert.deepEqual(config.redirects.find((redirect) => redirect.source === "/thanks.html"), {
+    source: "/thanks.html",
+    destination: "/contact.html",
+    permanent: false,
+  });
 });
 
 test("gives every homepage image a WebP source and explicit dimensions", async () => {

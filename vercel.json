@@ -11,6 +11,11 @@
       "permanent": true
     },
     {
+      "source": "/thanks.html",
+      "destination": "/contact.html",
+      "permanent": false
+    },
+    {
       "source": "/residential",
       "destination": "/services.html",
       "permanent": true

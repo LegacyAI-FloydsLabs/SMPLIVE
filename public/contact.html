@@ -71,42 +71,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <section class="section">
     <div class="wrap">
       <div class="contact-air">
-        <form id="lead-form" action="https://formsubmit.co/simplemanplumbing@gmail.com" method="post">
-          <input type="hidden" name="_subject" value="New Simple Man Plumbing website request">
-          <input type="hidden" name="_template" value="table">
-          <!-- NOTE: thanks.html only exists once the domain is live. To test before then, temporarily point _next at the Vercel URL. -->
-          <input type="hidden" name="_next" value="https://simplemanplumbing.tech/thanks.html">
-          <input type="hidden" name="_captcha" value="false">
-          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <div class="air-pills" style="grid-column:1/-1; margin:0 0 8px 0; padding:0; border:0;">
-            <span class="pill"><span class="dot"></span>Clear options before you decide</span>
-            <span class="pill"><span class="dot"></span>Ask about terms for your project</span>
-          </div>
-          <div class="field"><label for="name">Name</label><input id="name" name="name" type="text" placeholder="Jane Carter" required></div>
-          <div class="field"><label for="phone">Phone</label><input id="phone" name="phone" type="tel" placeholder="(765) 555-0102" required></div>
-          <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" placeholder="you@home.com" required></div>
-          <div class="field"><label for="city">City / Neighborhood</label><input id="city" name="city" type="text" placeholder="Carmel"></div>
-          <div class="field full"><label for="topic">What can we help with?</label>
-            <select id="topic" name="topic">
-              <option>A leak or repair</option>
-              <option>A water heater</option>
-              <option>A bathroom or kitchen project</option>
-              <option>A whole-home repipe</option>
-              <option>An after-hours emergency</option>
-              <option>Something else</option>
-            </select>
-          </div>
-          <div class="field full"><label for="message">Tell us about it</label><textarea id="message" name="message" placeholder="As much detail as you have. Make and model help us bring the right parts."></textarea></div>
-          <div class="field full">
-            <button class="btn btn--primary" type="submit">Send request <span class="arrow">&rarr;</span></button>
-            <p style="margin-top:12px; color:var(--text-soft); font-size:14px;">We&rsquo;ll be in touch within one business day. For an urgent water problem, call <a href="tel:7658608667">(765) 860-8667</a>.</p>
-          </div>
-        </form>
-        <script>
-          document.getElementById("lead-form").addEventListener("submit", function () {
-            try { sessionStorage.setItem("smp_lead_submitted", "1"); } catch (e) {}
-          });
-        </script>
+        <section class="contact-email-air" aria-labelledby="contact-email-heading">
+          <h2 id="contact-email-heading">Request plumbing service</h2>
+          <p>Tell us what you need help with and how to reach you. We&rsquo;ll be in touch within one business day.</p>
+          <a class="btn btn--primary" href="mailto:service@simplemanplumbing.tech?subject=Plumbing%20service%20request&amp;body=Name%3A%0D%0ABest%20callback%20number%3A%0D%0ACity%20or%20neighborhood%3A%0D%0AHow%20can%20we%20help%3F" aria-describedby="contact-email-help">Email your request <span class="arrow" aria-hidden="true">&rarr;</span></a>
+          <p id="contact-email-help">This opens a draft in your email app. Add your details and press Send.</p>
+        </section>
         <aside class="contact-info-air">
           <span class="tag">Reach Us Directly</span>
           <h3>Three good ways<br>to find us.</h3>
@@ -127,7 +97,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="wrap">
       <div class="brand"><span class="name">Simple Man Plumbing</span><span class="sub">A Residential Practice &middot; Indianapolis</span><p>&ldquo;Plumbing you can count on. Service you can trust.&rdquo;</p></div>
       <div><h4>Practice</h4><ul><li><a href="services.html">Services</a></li><li><a href="about.html">About</a></li><li><a href="areas.html">Service Areas</a></li></ul></div>
-      <div><h4>Reach Us</h4><ul><li><a href="tel:7658608667">(765) 860-8667</a></li><li><a href="mailto:service@simplemanplumbing.tech">service@simplemanplumbing.tech</a></li><li><a href="contact.html">Contact form</a></li>
+      <div><h4>Reach Us</h4><ul><li><a href="tel:7658608667">(765) 860-8667</a></li><li><a href="mailto:service@simplemanplumbing.tech">service@simplemanplumbing.tech</a></li><li><a href="contact.html">Contact us</a></li>
           <li><a href="https://www.bbb.org/us/in/fortville/profile/plumber/simple-man-plumbing-llc-0382-90071735" target="_blank" rel="noopener noreferrer">BBB business profile</a></li>
           <li><a href="https://www.google.com/search?q=Simple+Man+Plumbing+Indianapolis" target="_blank" rel="noopener noreferrer">Google</a></li>
           <li><a href="https://www.facebook.com/profile.php?id=61587407382560" target="_blank" rel="noopener noreferrer">Facebook</a></li>
