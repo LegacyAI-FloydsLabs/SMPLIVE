@@ -411,16 +411,16 @@ test("detects robots noindex regardless of meta attribute order", () => {
   }
 });
 
-test("contact page opens a direct email draft and retires the old receipt page", async () => {
+test("contact form keeps its fields and drafts to the business email", async () => {
   const html = await readFile(path.join(publicDirectory, "contact.html"), "utf8");
-  const link = /<a\b[^>]*href="(mailto:[^"]+)"[^>]*>Email your request\b/i.exec(html)?.[1];
-  assert.ok(link, "contact page must provide an email action");
-  const draft = new URL(link.replaceAll("&amp;", "&"));
-  assert.equal(draft.pathname, "service@simplemanplumbing.tech");
-  assert.equal(draft.searchParams.get("subject"), "Plumbing service request");
-  assert.match(draft.searchParams.get("body") ?? "", /Best callback number:\r\nCity or neighborhood:/);
-  assert.match(html, /Add your details and press Send\./);
-  assert.doesNotMatch(html, /formsubmit\.co|<form\b|smp_lead_submitted/i);
+  const form = /<form\b[^>]*id="lead-form"[^>]*>[\s\S]*?<\/form>/i.exec(html)?.[0] ?? "";
+  assert.match(form, /action="mailto:service@simplemanplumbing\.tech"/);
+  for (const name of ["name", "phone", "email", "city", "topic", "message"]) {
+    assert.match(form, new RegExp('name="' + name + '"'));
+  }
+  assert.match(form, /Press Send in your email app\./);
+  assert.match(html, /<script src="contact-email\.js" defer>/);
+  assert.doesNotMatch(html, /formsubmit\.co|smp_lead_submitted/i);
 
   const config = JSON.parse(await readFile(new URL("../vercel.json", import.meta.url), "utf8"));
   assert.deepEqual(config.redirects.find((redirect) => redirect.source === "/thanks.html"), {

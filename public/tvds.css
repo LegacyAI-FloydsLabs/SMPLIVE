@@ -75,6 +75,7 @@ html[data-vertical="mobile"] .lede { font-size: 16px; }
 html[data-vertical="mobile"] .section { padding: 56px 0; }
 html[data-vertical="mobile"] .section.contact-section { padding-top: 28px; }
 html[data-vertical="mobile"] #contact-email-help { max-width: calc(100% - 84px); }
+html[data-vertical="mobile"] .contact-air form { grid-template-columns: 1fr; gap: 28px; }
 html[data-vertical="mobile"] .air-hero { padding: 40px 0 48px; }
 html[data-vertical="mobile"] .air-hero .meta { grid-template-columns: 1fr; gap: 18px; }
 html[data-vertical="mobile"] .air-hero .meta .stat .n { font-size: 26px; }
