@@ -423,8 +423,10 @@ html[data-theme="light"] .storm-help__grid section { background: rgba(255,253,24
 .flow .step p { color: var(--text-soft); font-size: 14px; }
 
 /* ---------- Contact ---------- */
+.section.contact-section { padding-top: clamp(56px, 7vw, 94px); }
 .contact-air { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
 .contact-email-air { display: grid; justify-items: start; gap: 16px; }
+.contact-email-air h2 { font-size: clamp(32px, 4vw, 54px); }
 .contact-email-air p { color: var(--text-soft); max-width: 48ch; }
 #contact-email-help { font-size: 14px; }
 
