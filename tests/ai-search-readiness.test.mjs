@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readdir, readFile } from "node:fs/promises";
+import { readdir, readFile, stat } from "node:fs/promises";
 import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
@@ -268,15 +268,32 @@ test("keeps every coverage-map pin visually distinct", async () => {
   assert.equal((areas.match(/class="pin-leader"/g) ?? []).length, pins.length, "every coverage pin must have a leader line to its separate label");
 });
 
-test("omits unverified Organization logos on every page, including noindex pages", async () => {
+test("gives the business Organization node a real, on-disk logo on every page that carries one", async () => {
   const files = (await readdir(publicDirectory)).filter((file) => file.endsWith(".html"));
+  const expectedLogoUrl = `${canonicalOrigin}/assets/simple-man-plumbing-logo.png`;
+  const logoPath = path.join(publicDirectory, "assets", "simple-man-plumbing-logo.png");
 
+  await assert.doesNotReject(
+    stat(logoPath),
+    `${logoPath} must exist on disk before any page can claim it as a logo`,
+  );
+  const logoStats = await stat(logoPath);
+  assert.ok(logoStats.size > 0, "the logo asset must not be an empty file");
+
+  let pagesWithBusinessOrg = 0;
   for (const file of files) {
     const html = await readFile(path.join(publicDirectory, file), "utf8");
-    for (const organization of graphNodes(html).filter((node) => includesType(node, "Organization"))) {
-      assert.ok(!Object.hasOwn(organization, "logo"), `${file} must not claim a logo until a verified logo asset exists`);
+    const businessOrgs = graphNodes(html).filter((node) => includesType(node, "Plumber"));
+    for (const organization of businessOrgs) {
+      pagesWithBusinessOrg += 1;
+      assert.equal(
+        organization.logo,
+        expectedLogoUrl,
+        `${file} must point its Organization logo at the verified on-disk asset`,
+      );
     }
   }
+  assert.ok(pagesWithBusinessOrg >= 17, "expected the business Organization node on every indexable page");
 });
 
 test("uses one cross-linked JSON-LD graph and disciplined metadata on every public page", async () => {
