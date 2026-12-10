@@ -161,6 +161,21 @@ test("applies a persisted light or dark theme across every public page", async (
   }
 });
 
+test("keeps the mobile single-column grid declaration attached to its full selector list", async () => {
+  const deviceStyles = await readFile(path.join(publicDirectory, "tvds.css"), "utf8");
+
+  // A shared comma-separated selector list must end in its own declaration block,
+  // not borrow the next unrelated rule's declarations (e.g. .air-pricing .cell's border).
+  const sharedGridRule = /html\[data-vertical="mobile"\] \.air-gallery \.head, html\[data-vertical="mobile"\] \.air-foot \.wrap \{([^}]*)\}/
+    .exec(deviceStyles);
+  assert.ok(sharedGridRule, "the shared mobile grid selector list must end with its own declaration block");
+  assert.match(sharedGridRule[1], /grid-template-columns:\s*1fr/, "shared mobile grids (reviews, gallery, pricing, footer) must collapse to one column");
+
+  const pricingCellRule = /html\[data-vertical="mobile"\] \.air-pricing \.cell \{([^}]*)\}/.exec(deviceStyles);
+  assert.ok(pricingCellRule, "the pricing-cell border override must remain its own rule");
+  assert.doesNotMatch(pricingCellRule[1], /grid-template-columns/, "the pricing-cell rule must not also carry the shared grid declaration");
+});
+
 test("makes storm and sump-pump help prominent from the homepage", async () => {
   const home = await readFile(path.join(publicDirectory, "index.html"), "utf8");
 
