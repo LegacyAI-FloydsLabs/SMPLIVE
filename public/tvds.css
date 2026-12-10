@@ -73,6 +73,9 @@ html[data-vertical="mobile"] h1 { font-size: clamp(38px, 11vw, 56px); }
 html[data-vertical="mobile"] h2 { font-size: clamp(30px, 8.5vw, 44px); }
 html[data-vertical="mobile"] .lede { font-size: 16px; }
 html[data-vertical="mobile"] .section { padding: 56px 0; }
+html[data-vertical="mobile"] .section.contact-section { padding-top: 28px; }
+html[data-vertical="mobile"] #contact-email-help { max-width: calc(100% - 84px); }
+html[data-vertical="mobile"] .contact-air form { grid-template-columns: 1fr; gap: 28px; }
 html[data-vertical="mobile"] .air-hero { padding: 40px 0 48px; }
 html[data-vertical="mobile"] .air-hero .meta { grid-template-columns: 1fr; gap: 18px; }
 html[data-vertical="mobile"] .air-hero .meta .stat .n { font-size: 26px; }
@@ -85,7 +88,7 @@ html[data-vertical="mobile"] .lede { max-width: 100%; }
 html[data-vertical="mobile"] h1 { overflow-wrap: anywhere; }
 
 /* --- All grids single-column; touch targets ≥44px --- */
-html[data-vertical="mobile"] .air-hero .wrap, html[data-vertical="mobile"] .split,
+html[data-vertical="mobile"] .air-hero .wrap, html[data-vertical="mobile"] .split, html[data-vertical="mobile"] .owner-intro,
 html[data-vertical="mobile"] .areas-air, html[data-vertical="mobile"] .contact-air,
 html[data-vertical="mobile"] .banner-cta .wrap, html[data-vertical="mobile"] .page-head-air .wrap,
 html[data-vertical="mobile"] .svc-air .wrap, html[data-vertical="mobile"] .feature-grid,
@@ -94,8 +97,7 @@ html[data-vertical="mobile"] .cov-stats, html[data-vertical="mobile"] .flow,
 html[data-vertical="mobile"] .air-reviews-grid, html[data-vertical="mobile"] .air-faq .grid,
 html[data-vertical="mobile"] .local-wrap, html[data-vertical="mobile"] .air-gallery .pair,
 html[data-vertical="mobile"] .air-pricing .grid, html[data-vertical="mobile"] .air-pricing .head,
-html[data-vertical="mobile"] .air-gallery .head, html[data-vertical="mobile"] .air-foot .wrap,
-html[data-vertical="mobile"] .contact-air form { grid-template-columns: 1fr; gap: 28px; }
+html[data-vertical="mobile"] .air-gallery .head, html[data-vertical="mobile"] .air-foot .wrap { grid-template-columns: 1fr; gap: 28px; }
 html[data-vertical="mobile"] .air-pricing .cell { border-right: 0; border-bottom: 1px solid var(--line); }
 html[data-vertical="mobile"] .btn { min-height: 48px; width: 100%; justify-content: center; }
 html[data-vertical="mobile"] .ctas { flex-direction: column; align-items: stretch; gap: 12px; }
@@ -103,6 +105,9 @@ html[data-vertical="mobile"] .near-chip { min-height: 44px; padding: 12px 18px; 
 html[data-vertical="mobile"] details summary { min-height: 48px; display: flex; align-items: center; }
 
 /* --- Motion economy on touch: no parallax/ken-burns/cursor mesh --- */
+/* Phone content must stay visible even when scroll observers are delayed. */
+html[data-vertical="mobile"] .reveal,
+html[data-vertical="mobile"] .reveal-stagger > * { opacity: 1; transform: none; transition: none; }
 html[data-vertical="mobile"] .ken-burns img { animation: none; }
 html[data-vertical="mobile"] .air-hero .figure-wrap img { transform: none !important; }
 html[data-vertical="mobile"] .feature::after { display: none; }

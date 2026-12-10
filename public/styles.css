@@ -217,6 +217,36 @@ html[data-theme="light"] .storm-help__actions { background: rgba(255,253,248,.7)
 .storm-help__grid h4 { margin-top: 17px; font-size: 20px; }
 .storm-help__grid p { margin-top: 10px; color: var(--text-soft); font-size: 13px; line-height: 1.6; }
 html[data-theme="light"] .storm-help__grid section { background: rgba(255,253,248,.42); }
+
+/* The logo has its own space and leaves the screen with the opening section. */
+.storm-help--branded > .wrap {
+  grid-template-areas: "intro logo" "intro actions" "checklist checklist";
+  row-gap: 24px;
+  align-items: start;
+}
+.storm-help--branded .storm-help__intro { grid-area: intro; align-self: center; min-width: 0; }
+.storm-help--branded .storm-help__logo { grid-area: logo; width: 144px; justify-self: center; }
+.storm-help--branded .storm-help__logo img { width: 100%; height: auto; }
+.storm-help--branded .storm-help__actions { grid-area: actions; min-width: 0; }
+.storm-help--branded .storm-help__checklist { grid-area: checklist; margin-top: 24px; }
+@media (min-width: 1600px) {
+  .storm-help--branded .storm-help__logo { width: 168px; }
+}
+@media (max-width: 1080px) {
+  .storm-help.storm-help--branded > .wrap {
+    grid-template-columns: minmax(0, 1fr) clamp(104px, 20vw, 160px);
+    grid-template-areas: "tag logo" "heading heading" "copy copy" "actions actions" "checklist checklist";
+    column-gap: 16px;
+    row-gap: 0;
+  }
+  .storm-help--branded .storm-help__intro { display: contents; }
+  .storm-help--branded .storm-help__intro > .tag { grid-area: tag; align-self: center; min-width: 0; }
+  .storm-help--branded .storm-help__intro > h2 { grid-area: heading; }
+  .storm-help--branded .storm-help__intro > p { grid-area: copy; }
+  .storm-help--branded .storm-help__logo { width: 100%; justify-self: end; margin-top: -26px; }
+  .storm-help--branded .storm-help__actions,
+  .storm-help--branded .storm-help__checklist { margin-top: 28px; }
+}
 .air-hero { padding: 96px 0 120px; position: relative; }
 .air-hero .wrap { display: grid; grid-template-columns: 1.1fr 1fr; gap: 72px; align-items: center; }
 .air-hero h1 em { font-family: var(--display); font-style: normal; color: var(--copper-l); }
@@ -276,6 +306,8 @@ html[data-theme="light"] .storm-help__grid section { background: rgba(255,253,24
 .feature .cta { margin-top: auto; padding-top: 18px; border-top: 1px solid var(--line); font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--copper); position: relative; z-index: 2; }
 
 /* ---------- Editorial split ---------- */
+.owner-intro { display: grid; grid-template-columns: .9fr 1.4fr; gap: 64px; align-items: center; padding-bottom: 72px; border-bottom: 1px solid var(--line); }
+.owner-intro > * { min-width: 0; }
 .split { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
 .split.flip > .text { order: 2; }
 .split .figure { position: relative; }
@@ -390,7 +422,8 @@ html[data-theme="light"] .storm-help__grid section { background: rgba(255,253,24
 .flow .step h3 { font-family: var(--display); font-style: italic; font-size: 26px; margin: 12px 0 12px; color: var(--text); }
 .flow .step p { color: var(--text-soft); font-size: 14px; }
 
-/* ---------- Form ---------- */
+/* ---------- Contact ---------- */
+.section.contact-section { padding-top: clamp(56px, 7vw, 94px); }
 .contact-air { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
 .contact-air form { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
 .contact-air .field.full { grid-column: 1 / -1; }
@@ -402,6 +435,10 @@ html[data-theme="light"] .storm-help__grid section { background: rgba(255,253,24
 }
 .field input:focus, .field textarea:focus { border-color: var(--copper); background: rgba(255,255,255,.05); }
 .field textarea { min-height: 140px; resize: vertical; }
+
+#contact-email-help, .contact-urgent {
+  margin-top: 12px; color: var(--text-soft); font-size: 14px;
+}
 
 .contact-info-air { padding: 36px; border-radius: 22px; border: 1px solid var(--line); background: linear-gradient(160deg, rgba(255,255,255,.05), rgba(255,255,255,.02)); }
 .contact-info-air h3 { font-family: var(--display); font-style: italic; color: var(--text); margin: 14px 0 28px; }
@@ -679,6 +716,7 @@ html[data-theme="light"] .storm-help__grid section { background: rgba(255,253,24
 .local-list li::before { content: "—"; position: absolute; left: 0; color: var(--copper); }
 
 @media (max-width: 600px) {
+  .owner-intro { grid-template-columns: 1fr; gap: 28px; }
   .feature-grid, .areas-air-grid, .promise-rail, .cov-stats, .flow { grid-template-columns: 1fr; }
   .promise-rail .item, .cov-stats div { border-right: 0 !important; }
   .promise-rail .item { border-bottom: 1px solid var(--line) !important; }
