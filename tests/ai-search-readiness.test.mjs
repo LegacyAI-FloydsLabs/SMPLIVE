@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readdir, readFile } from "node:fs/promises";
+import { readdir, readFile, stat } from "node:fs/promises";
 import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
@@ -161,6 +161,21 @@ test("applies a persisted light or dark theme across every public page", async (
   }
 });
 
+test("keeps the mobile single-column grid declaration attached to its full selector list", async () => {
+  const deviceStyles = await readFile(path.join(publicDirectory, "tvds.css"), "utf8");
+
+  // A shared comma-separated selector list must end in its own declaration block,
+  // not borrow the next unrelated rule's declarations (e.g. .air-pricing .cell's border).
+  const sharedGridRule = /html\[data-vertical="mobile"\] \.air-gallery \.head, html\[data-vertical="mobile"\] \.air-foot \.wrap \{([^}]*)\}/
+    .exec(deviceStyles);
+  assert.ok(sharedGridRule, "the shared mobile grid selector list must end with its own declaration block");
+  assert.match(sharedGridRule[1], /grid-template-columns:\s*1fr/, "shared mobile grids (reviews, gallery, pricing, footer) must collapse to one column");
+
+  const pricingCellRule = /html\[data-vertical="mobile"\] \.air-pricing \.cell \{([^}]*)\}/.exec(deviceStyles);
+  assert.ok(pricingCellRule, "the pricing-cell border override must remain its own rule");
+  assert.doesNotMatch(pricingCellRule[1], /grid-template-columns/, "the pricing-cell rule must not also carry the shared grid declaration");
+});
+
 test("makes storm and sump-pump help prominent from the homepage", async () => {
   const home = await readFile(path.join(publicDirectory, "index.html"), "utf8");
 
@@ -268,15 +283,32 @@ test("keeps every coverage-map pin visually distinct", async () => {
   assert.equal((areas.match(/class="pin-leader"/g) ?? []).length, pins.length, "every coverage pin must have a leader line to its separate label");
 });
 
-test("omits unverified Organization logos on every page, including noindex pages", async () => {
+test("gives the business Organization node a real, on-disk logo on every page that carries one", async () => {
   const files = (await readdir(publicDirectory)).filter((file) => file.endsWith(".html"));
+  const expectedLogoUrl = `${canonicalOrigin}/assets/simple-man-plumbing-logo.png`;
+  const logoPath = path.join(publicDirectory, "assets", "simple-man-plumbing-logo.png");
 
+  await assert.doesNotReject(
+    stat(logoPath),
+    `${logoPath} must exist on disk before any page can claim it as a logo`,
+  );
+  const logoStats = await stat(logoPath);
+  assert.ok(logoStats.size > 0, "the logo asset must not be an empty file");
+
+  let pagesWithBusinessOrg = 0;
   for (const file of files) {
     const html = await readFile(path.join(publicDirectory, file), "utf8");
-    for (const organization of graphNodes(html).filter((node) => includesType(node, "Organization"))) {
-      assert.ok(!Object.hasOwn(organization, "logo"), `${file} must not claim a logo until a verified logo asset exists`);
+    const businessOrgs = graphNodes(html).filter((node) => includesType(node, "Plumber"));
+    for (const organization of businessOrgs) {
+      pagesWithBusinessOrg += 1;
+      assert.equal(
+        organization.logo,
+        expectedLogoUrl,
+        `${file} must point its Organization logo at the verified on-disk asset`,
+      );
     }
   }
+  assert.ok(pagesWithBusinessOrg >= 17, "expected the business Organization node on every indexable page");
 });
 
 test("uses one cross-linked JSON-LD graph and disciplined metadata on every public page", async () => {
