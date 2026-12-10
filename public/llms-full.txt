@@ -527,8 +527,10 @@ Indianapolis Plumbing Contact | Simple Man Plumbing
 
  Tell us about it
 
- Open email draft &rarr;
- This opens a draft with your request. Press Send in your email app.
+ Leave this field empty
+
+ Send request &rarr;
+ Your request goes straight to Simple Man Plumbing. We'll reply to the email or phone number you provide.
 
  For urgent water problems, call (765) 860-8667 .
 

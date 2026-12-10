@@ -439,6 +439,10 @@ html[data-theme="light"] .storm-help__grid section { background: rgba(255,253,24
 #contact-email-help, .contact-urgent {
   margin-top: 12px; color: var(--text-soft); font-size: 14px;
 }
+.contact-status { margin-top: 14px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line-2); color: var(--text); font-size: 15px; }
+.contact-status[data-state="success"] { border-color: var(--copper); }
+.contact-status a { color: var(--copper-l); text-decoration: underline; }
+.field-trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
 
 .contact-info-air { padding: 36px; border-radius: 22px; border: 1px solid var(--line); background: linear-gradient(160deg, rgba(255,255,255,.05), rgba(255,255,255,.02)); }
 .contact-info-air h3 { font-family: var(--display); font-style: italic; color: var(--text); margin: 14px 0 28px; }
