@@ -118,13 +118,12 @@ for (const file of files) {
   for (const organization of graph.filter((node) => hasType(node, "Organization"))) {
     organization.description = "Residential plumbing for Indianapolis and nearby communities. Owner-led.";
     delete organization.priceRange;
-    // Business hours confirmed by the owner on 2026-09-16; visits by appointment.
+    // Open 24 hours, 7 days a week, matching the Google Business Profile (directive 2026-12-11).
     organization.openingHoursSpecification = {
       "@type": "OpeningHoursSpecification",
-      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-      opens: "08:00",
-      closes: "17:00",
-      description: "Visits by appointment.",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+      opens: "00:00",
+      closes: "23:59",
     };
     changed = true;
   }

@@ -190,7 +190,8 @@ test("makes winter, frozen-pipe, and sump help prominent from the homepage", asy
   for (const topic of ["Shut down the hose bibs", "Let warm air reach the pipes", "Find the main shutoff now", "Follow the sump line outside"]) {
     assert.match(visibleText(home), new RegExp(topic, "i"));
   }
-  assert.doesNotMatch(visibleText(home), /24\/7|24 hours a day/i, "availability must never be promised around the clock");
+  assert.match(visibleText(home), /Open 24 hours/i, "hours must match the Google Business Profile (24/7)");
+  assert.doesNotMatch(visibleText(home), /Visits by appointment|Mon – Fri/i, "old weekday-only hours must not return");
   assert.match(home, /href=["']tel:7658608667["']/i);
   assert.match(home, /href=["']winter-plumbing-frozen-pipes\.html["']/i);
   assert.match(home, /href=["']flood-prevention-sump-pumps\.html["']/i);

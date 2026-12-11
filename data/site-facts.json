@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "registry_name": "Simple Man Plumbing facts registry",
   "owner_copy_update_2026_09_16": {
-    "confirmed_hours": "Monday–Friday, 8 a.m.–5 p.m. Visits by appointment.",
+    "confirmed_hours": "Monday–Friday, 8 a.m.–5 p.m. Visits by appointment. (Superseded 2026-12-11: Open 24 hours, 7 days a week.)",
     "form_recipient": "simplemanplumbing@gmail.com",
     "source": "Owner's explicit site copy update request, 2026-09-16",
     "scope": "The statements below are approved by the owner for this update. Older registry entries retain their original snapshot dates and evidence status.",
@@ -192,13 +192,13 @@
       ]
     },
     "operating_hours": {
-      "value": "Monday–Friday, 8 a.m.–5 p.m. Visits by appointment.",
+      "value": "Open 24 hours, 7 days a week.",
       "publication_status": "APPROVED—OWNER CONFIRMED",
-      "notes": "Owner-supplied 2026-09-16 (owner_copy_update_2026_09_16.confirmed_hours). The earlier conflicts (Tuesday-office hours, 24/7 contact point) are no longer on any page; the visible text and JSON-LD openingHoursSpecification agree, and the live page matches (2026-11-13).",
+      "notes": "Changed 2026-12-11 at Douglas Talley's direction to match Dave's Google Business Profile (open 24 hours). Replaces the 2026-09-16 Monday–Friday 8–5 by-appointment hours. Visible footer/contact text and JSON-LD openingHoursSpecification (all 7 days, 00:00–23:59) agree.",
       "sources": [
-        "owner_copy_update_2026_09_16.confirmed_hours",
-        "public/contact.html:117",
-        "public/contact.html:34 (openingHoursSpecification)"
+        "Directive from Douglas Talley, 2026-12-11, matching the Google Business Profile",
+        "scripts/sync-structured-content.mjs (openingHoursSpecification)",
+        "public/contact.html (Hours)"
       ]
     }
   },
@@ -466,14 +466,14 @@
       "Owner-confirmed website contact-form response commitment: we’ll be in touch within one business day of a website contact-form submission. This does not promise 24/7 phone coverage or a visit window.",
       "Canonical website https://simplemanplumbing.tech/ (owner, 2026-11-04; live-verified 2026-11-13).",
       "Phone +1-765-860-8667 (BBB and Nextdoor, 2026-09-16).",
-      "Hours: Monday–Friday, 8 a.m.–5 p.m. Visits by appointment (owner, 2026-09-16).",
+      "Hours: open 24 hours, 7 days a week, matching the Google Business Profile (directive 2026-12-11).",
       "Published email service@simplemanplumbing.tech (owner, 2026-11-13); Purelymail mailbox redirecting to Dave's Gmail, delivery confirmed 2026-11-14; SPF, DKIM and DMARC in place 2026-11-16.",
       "Owner-confirmed installed prices (Dave, 2026-11-16), labelled \"Prices as of December 2026\", with what is included, brands, and warranties — see pricing.",
-      "Same day when available; after hours if needed (owner, 2026-08-18). Phrase as call to discuss availability; never 24/7.",
+      "Open 24/7 per the Google Business Profile (2026-12-11). Do not promise a specific arrival time or visit window.",
       "Winter, water-hardness, permit, and Glentronics facts in authoritative_sources.winter_and_water_quality_2026_12_11.",
       "Licensed, bonded, and insured (owner statement 2026-08-18; published 2026-12-11)."
     ],
-    "rule": "Do not add a physical address, geographic coordinates, insurance or bonding claim, review markup, pricing figures, 24/7 or visit-window promises, or any other new operational promise without direct owner confirmation or an authoritative source."
+    "rule": "Do not add a physical address, geographic coordinates, insurance or bonding claim, review markup, pricing figures, visit-window or arrival-time promises, or any other new operational promise without direct owner confirmation or an authoritative source."
   },
   "last_reviewed": "2026-12-11",
   "owner_copy_update_2026_11_13": {
@@ -509,7 +509,7 @@
   "owner_copy_update_2026_08_18": {
     "source": "Owner email from Dave Kropczynski, 2026-08-18",
     "statements": {
-      "availability": "Same day when available and after hours if needed. Published as \"call to discuss availability\"; no 24/7 promise.",
+      "availability": "Same day when available and after hours if needed. Published as \"call to discuss availability\"; no 24/7 promise. (Superseded 2026-12-11: open 24/7 to match the Google Business Profile.)",
       "sump_pump_scope": "Sump pump replacement with battery backup if needed upon diagnosis.",
       "public_email": "simplemanplumbing@gmail.com may be displayed (not used on the site; service@simplemanplumbing.tech is published).",
       "service_area_note": "Service area OK with Zionsville added."
