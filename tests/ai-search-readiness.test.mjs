@@ -597,6 +597,13 @@ test("organization schema carries locality, profiles, and the full service-area 
   for (const profile of ["bbb.org", "facebook.com", "nextdoor.com"]) {
     assert.ok(organization.sameAs?.some((url) => url.includes(profile)), `sameAs must include ${profile}`);
   }
+  for (const file of (await readdir(publicDirectory)).filter((name) => name.endsWith(".html"))) {
+    for (const node of graphNodes(await readFile(path.join(publicDirectory, file), "utf8"))) {
+      if (Array.isArray(node.areaServed)) {
+        assert.deepEqual(node.areaServed, organization.areaServed, `${file} ${node["@id"]} must use the shared service-area list`);
+      }
+    }
+  }
   const names = organization.areaServed.map((area) => area.name);
   for (const name of ["Fortville", "McCordsville", "Indianapolis"]) assert.ok(names.includes(name), `areaServed must include ${name}`);
   for (const neighborhood of ["Broad Ripple", "Castleton", "Keystone at the Crossing"]) {

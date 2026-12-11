@@ -143,7 +143,7 @@ function howTos(html) {
     name: decodeEntities(match[1]),
     steps: [...match[2].matchAll(/<li>\s*<strong>([\s\S]*?)<\/strong>([\s\S]*?)<\/li>/gi)].map((step) => ({
       name: textFromHtml(step[1]).replace(/\.$/, ""),
-      text: textFromHtml(`${step[1]} ${step[2]}`),
+      text: textFromHtml(`${step[1]} ${step[2]}`).replace(/\s+([.,;:!?])/g, "$1"),
     })),
   }));
 }
@@ -219,7 +219,10 @@ for (const file of files) {
   // Neighborhood pages describe an Indianapolis neighborhood, not a city.
   for (const service of graph.filter((node) => hasType(node, "Service"))) {
     const area = service.areaServed;
-    if (area && !Array.isArray(area) && neighborhoods.has(area.name)) {
+    if (Array.isArray(area)) {
+      service.areaServed = serviceAreas;
+      changed = true;
+    } else if (area && neighborhoods.has(area.name)) {
       service.areaServed = areaNode(area.name);
       changed = true;
     }
