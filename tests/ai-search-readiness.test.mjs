@@ -443,16 +443,21 @@ test("detects robots noindex regardless of meta attribute order", () => {
   }
 });
 
-test("contact form keeps its fields and drafts to the business email", async () => {
+test("contact form posts its fields to the site's own send endpoint", async () => {
   const html = await readFile(path.join(publicDirectory, "contact.html"), "utf8");
   const form = /<form\b[^>]*id="lead-form"[^>]*>[\s\S]*?<\/form>/i.exec(html)?.[0] ?? "";
-  assert.match(form, /action="mailto:service@simplemanplumbing\.tech"/);
+  assert.match(form, /<form\b[^>]*action="\/api\/contact"[^>]*method="post"/);
+  assert.doesNotMatch(form, /action="mailto:|enctype="text\/plain"/i, "the form must not fall back to an email draft");
   for (const name of ["name", "phone", "email", "city", "topic", "message"]) {
     assert.match(form, new RegExp('name="' + name + '"'));
   }
-  assert.match(form, /Press Send in your email app\./);
-  assert.match(html, /<script src="contact-email\.js" defer>/);
-  assert.doesNotMatch(html, /formsubmit\.co|smp_lead_submitted/i);
+  for (const name of ["name", "phone", "email"]) {
+    assert.match(form, new RegExp('id="' + name + '"[^>]*required'), `${name} must stay required`);
+  }
+  assert.match(form, /class="field-trap" aria-hidden="true"[\s\S]*?name="website"[^>]*tabindex="-1"/, "honeypot field must stay hidden from people");
+  assert.match(form, /id="contact-status"[^>]*role="status"/);
+  assert.match(html, /<script src="contact-form\.js" defer>/);
+  assert.doesNotMatch(html, /formsubmit\.co|smp_lead_submitted|contact-email\.js/i);
 
   const config = JSON.parse(await readFile(new URL("../vercel.json", import.meta.url), "utf8"));
   assert.deepEqual(config.redirects.find((redirect) => redirect.source === "/thanks.html"), {
@@ -460,6 +465,14 @@ test("contact form keeps its fields and drafts to the business email", async () 
     destination: "/contact.html",
     permanent: false,
   });
+});
+
+test("never exposes a personal Gmail address in any served file", async () => {
+  const files = await readdir(publicDirectory, { recursive: true });
+  for (const file of files.filter((name) => /\.(html|js|txt|xml|json|css)$/.test(name))) {
+    const content = await readFile(path.join(publicDirectory, file), "utf8");
+    assert.doesNotMatch(content, /@gmail\.com/i, `${file} must not reveal where form mail is delivered`);
+  }
 });
 
 test("gives every homepage image a WebP source and explicit dimensions", async () => {
