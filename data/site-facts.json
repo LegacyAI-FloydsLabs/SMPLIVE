@@ -273,7 +273,9 @@
       "county": "Hancock County",
       "fortville_basis": "Business home base: BBB profile, Yahoo Local, and Nextdoor list Simple Man Plumbing in Fortville, IN; the homepage already says \"Rooted in Fortville\".",
       "mccordsville_basis": "Adjacent town named in the approved keyword plan (Douglas Talley, 2026-12-11). PENDING owner confirmation that McCordsville is served.",
-      "schema_note": "Not added to the Organization areaServed list or the coverage map, which stay at 11 areas until the owner confirms."
+      "schema_note": "Not added to the Organization areaServed list or the coverage map, which stay at 11 areas until the owner confirms.",
+      "owner_residence": "Dave lives in Fortville (confirmed by Douglas Talley, 2026-12-11). Published as \"the plumber who answers lives up the road\"; no street address is published.",
+      "seasonality": "Winter can be a busy season (confirmed by Douglas Talley, 2026-12-11). Published on the Fortville page."
     }
   },
   "services": {
