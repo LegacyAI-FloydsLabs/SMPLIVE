@@ -220,7 +220,7 @@ test("publishes the owner-confirmed installed prices without machine-readable of
   }
 
   const prices = visibleText(await readFile(path.join(publicDirectory, "prices.html"), "utf8"));
-  for (const included of ["Haul-away", "Permit", "Expansion tank", "Installed to code"]) {
+  for (const included of ["Haul-away", "Agreed in writing", "Expansion tank", "Installed to code"]) {
     assert.match(prices, new RegExp(included, "i"), `the price list must say what is included: ${included}`);
   }
   assert.match(prices, /Venting priced separately/i, "tankless venting must be called out as extra");
