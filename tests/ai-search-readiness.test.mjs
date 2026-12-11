@@ -176,17 +176,63 @@ test("keeps the mobile single-column grid declaration attached to its full selec
   assert.doesNotMatch(pricingCellRule[1], /grid-template-columns/, "the pricing-cell rule must not also carry the shared grid declaration");
 });
 
-test("makes storm and sump-pump help prominent from the homepage", async () => {
+test("makes winter, frozen-pipe, and sump help prominent from the homepage", async () => {
   const home = await readFile(path.join(publicDirectory, "index.html"), "utf8");
 
-  assert.match(visibleText(home), /Water getting where it shouldn/i);
-  assert.match(visibleText(home), /wet basement, sewer-backup concern, no-water issue, or sump-pump problem/i);
-  assert.match(visibleText(home), /Four practical places to start before the next downpour/i);
-  for (const topic of ["Test the whole sump-pump cycle", "Keep discharge water away", "Check the water coming from above", "Plan for the failure point"]) {
+  assert.match(visibleText(home), /No water, or water where it shouldn/i);
+  assert.match(visibleText(home), /A frozen line, a burst pipe, a water heater that quit in the cold, or a sump discharge iced shut/i);
+  assert.match(visibleText(home), /Four practical places to start before the next hard freeze/i);
+  for (const topic of ["Shut down the hose bibs", "Let warm air reach the pipes", "Find the main shutoff now", "Follow the sump line outside"]) {
     assert.match(visibleText(home), new RegExp(topic, "i"));
   }
+  assert.doesNotMatch(visibleText(home), /24\/7|24 hours a day/i, "availability must never be promised around the clock");
   assert.match(home, /href=["']tel:7658608667["']/i);
+  assert.match(home, /href=["']winter-plumbing-frozen-pipes\.html["']/i);
   assert.match(home, /href=["']flood-prevention-sump-pumps\.html["']/i);
+  assert.match(home, /href=["']prices\.html["']/i);
+});
+
+test("publishes the owner-confirmed installed prices without machine-readable offers", async () => {
+  const expectations = {
+    "prices.html": ["$1,600", "$2,000", "$3,000", "$5,000", "$4,500", "$2,125", "$2,450", "$2,765", "$1,065"],
+    "water-heater-replacement.html": ["$1,600", "$2,000", "$3,000", "$5,000"],
+    "tankless-water-heater.html": ["$4,500"],
+    "water-softener-installation.html": ["$2,125", "$2,450"],
+    "water-filtration.html": ["$2,765", "$1,065"],
+  };
+  for (const [file, prices] of Object.entries(expectations)) {
+    const html = await readFile(path.join(publicDirectory, file), "utf8");
+    const text = visibleText(html);
+    assert.match(text, /Prices as of December 2026/, `${file} must date its prices`);
+    for (const price of prices) assert.ok(text.includes(price), `${file} must show ${price}`);
+    for (const node of graphNodes(html)) {
+      for (const forbidden of ["Offer", "OfferCatalog", "AggregateOffer"]) {
+        assert.ok(!includesType(node, forbidden), `${file} must not publish ${forbidden} markup`);
+      }
+      assert.ok(!Object.hasOwn(node, "offers") && !Object.hasOwn(node, "priceRange"), `${file} must not publish offers or price ranges in markup`);
+    }
+    assert.doesNotMatch(text, /\bbonded\b|\binsured\b/i, `${file} must not claim bonding or insurance`);
+  }
+
+  const prices = visibleText(await readFile(path.join(publicDirectory, "prices.html"), "utf8"));
+  for (const included of ["Haul-away", "Permit", "Expansion tank", "Installed to code"]) {
+    assert.match(prices, new RegExp(included, "i"), `the price list must say what is included: ${included}`);
+  }
+  assert.match(prices, /Venting priced separately/i, "tankless venting must be called out as extra");
+});
+
+test("keeps the frozen-pipe guide sourced and structured", async () => {
+  const html = await readFile(path.join(publicDirectory, "winter-plumbing-frozen-pipes.html"), "utf8");
+  const nodes = graphNodes(html);
+  const article = nodes.find((node) => includesType(node, "BlogPosting"));
+  assert.ok(article, "the winter guide must identify its article content");
+  assert.match(article.dateModified, /^\d{4}-\d{2}-\d{2}$/);
+  assert.ok(nodes.some((node) => includesType(node, "FAQPage")), "the winter guide FAQ must be structured");
+  assert.match(html, /href=["']https:\/\/info\.citizensenergygroup\.com\/safety\/water\/frozen-pipes["']/);
+  assert.match(html, /href=["']https:\/\/www\.redcross\.org\/[^"']*frozen-pipes\.html["']/);
+  for (const phrase of ["main shutoff", "hose bib", "55", "open flame", "licensed plumber"]) {
+    assert.match(visibleText(html), new RegExp(phrase, "i"), `the winter guide must cover ${phrase}`);
+  }
 });
 
 test("sitemap covers every public HTML page exactly once", async () => {
@@ -264,6 +310,8 @@ test("each location page names its represented city in content, metadata, and JS
       /(?:flood|sump pump|wet basement|sewer backup)/i,
       `${file} must give local visitors a visible flood-readiness path`,
     );
+    assert.match(html, /href=["']winter-plumbing-frozen-pipes\.html["']/i, `${file} must connect the local page to the frozen-pipe guide`);
+    assert.match(html, /href=["']prices\.html["']/i, `${file} must link to the published price list`);
   }
 });
 
@@ -379,7 +427,7 @@ test("keeps the flood guide and recovery path machine-readable", async () => {
     assert.match(visibleText(floodHtml), new RegExp(phrase, "i"), `the flood guide must visibly cover ${phrase}`);
   }
 
-  assert.match(visibleText(servicesHtml), /Last updated:\s*August 17, 2026/i);
+  assert.match(visibleText(servicesHtml), /Last updated:\s*December 11, 2026/i);
   assert.ok(!graphNodes(servicesHtml).some((node) => includesType(node, "OfferCatalog")), "services must not expose unapproved price offers in search markup");
 
   assert.match(notFoundHtml, /<meta name="robots" content="noindex, follow">/i);

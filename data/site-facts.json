@@ -62,6 +62,51 @@
       "facts": "Simple Man Plumbing LLC, Fortville IN, phone (765) 860-8667, owner Dave Kropczynski, website listed as simplemanplumbing.net (out of date since the 2026-11-04 move to .tech).",
       "use": "Third-party corroboration of name, phone and owner; used as sameAs and a footer link. No rating or review claims.",
       "recheck_2026_11_13": "Blocked: HTTP 403 to automated requests."
+    },
+    "winter_and_water_quality_2026_12_11": {
+      "checked_on": "2026-12-11",
+      "sources": [
+        {
+          "name": "Citizens Energy Group — Preventing & responding to frozen pipes",
+          "url": "https://info.citizensenergygroup.com/safety/water/frozen-pipes",
+          "facts": "Insulate exposed pipes; open sink cabinets; leave a thin stream running below freezing; secure the meter-pit lid; know the main shutoff; put a softener on bypass when troubleshooting no water; apply gentle heat, never an open flame; call a licensed plumber for a bulging pipe or a blockage you cannot find."
+        },
+        {
+          "name": "American Red Cross — Frozen pipes",
+          "url": "https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/winter-storm/frozen-pipes.html",
+          "facts": "Disconnect and drain hoses; close inside valves to hose bibs and leave the outside bib open; keep the thermostat steady day and night; when away, keep heat no lower than 55°F; keep the faucet open while thawing; call a licensed plumber if you cannot find or reach the frozen section."
+        },
+        {
+          "name": "Indy.gov — Residential development permits",
+          "url": "https://www.indy.gov/activity/residential-development-permits",
+          "facts": "Replacing a water heater with one identical in venting arrangement and fuel type is exempt from a plumbing permit in Indianapolis; other plumbing work needs one."
+        },
+        {
+          "name": "Citizens Energy Group — Indianapolis water quality",
+          "url": "https://info.citizensenergygroup.com/water/quality/indianapolis-and-morgan-county",
+          "facts": "Average hardness about 317 ppm, roughly 19 grains per gallon."
+        },
+        {
+          "name": "Citizens Energy Group — Westfield water quality",
+          "url": "https://info.citizensenergygroup.com/water/quality/westfield",
+          "facts": "Average hardness about 22 grains per gallon (range 16–29)."
+        },
+        {
+          "name": "Carmel Utilities 2026 water quality report",
+          "url": "https://carmelutilities.com/wp-content/uploads/2026/04/Water-report-2026-pdf-version-for-website.pdf",
+          "facts": "The utility removes iron and softens to about 8 grains; 2025 average 13.3 grains per gallon."
+        },
+        {
+          "name": "Indiana DNR — Central Indiana groundwater",
+          "url": "https://in.gov/dnr/water/files/WFWR_web50-119.pdf",
+          "facts": "Iron above 0.3 mg/L in about 80% of glacial-aquifer samples and 48% of bedrock samples in the region."
+        },
+        {
+          "name": "Glentronics PS-C33 brochure (07-2024)",
+          "url": "https://s3.amazonaws.com/fam.s3.2/damprod/Original/10160/glentronics_psc33_3625994_brochure.pdf",
+          "facts": "Primary 1/3 HP, 3,000 GPH at 10 ft; battery backup 2,400 GPH at 10 ft; accepts two batteries to double run time; alarms for power loss, battery state, and primary-pump failure; weekly self-exercise."
+        }
+      ]
     }
   },
   "business_identity": {
@@ -262,35 +307,82 @@
     "notes": "The offerings listed below still match the live services page text as of 2026-11-13."
   },
   "pricing": {
-    "publication_status": "RETIRED—NO LONGER ON SITE",
-    "notes": "No current public page shows these price ranges or a priceRange property (checked 2026-11-13); services.html now describes a pricing approach without figures. Kept for history only.",
-    "schema_price_range": "$89-$22,000",
-    "schema_price_range_basis": "Derived only from the lowest and highest values in the copied, visible pricing list; it is not a quote or guarantee.",
-    "sources": [
-      "Historical: public/services.html and public/llms.txt as of 2026-08-17"
+    "publication_status": "APPROVED—OWNER CONFIRMED",
+    "effective_label": "Prices as of December 2026",
+    "source": "Owner email from Dave Kropczynski, thread \"Your price sheet vs. local posted prices\", reply dated 2026-11-16. Published on public/prices.html and the service pages on 2026-12-11.",
+    "included_in_every_installed_price": [
+      "Haul-away of the old equipment",
+      "Permits",
+      "Expansion tank",
+      "Two bags of salt (softener and iron-remover installs)",
+      "Fittings",
+      "Installed to plumbing code"
     ],
-    "observed_ranges_usd": [
+    "installed_prices_usd": [
       {
-        "service": "Diagnostic visit",
-        "minimum": 89,
-        "maximum": null
+        "service": "50-gallon gas water heater, standard vent",
+        "price": 2000,
+        "brand": "Bradford White"
       },
       {
-        "service": "Faucet repair",
-        "minimum": 149,
-        "maximum": 320
+        "service": "50-gallon electric water heater",
+        "price": 1600,
+        "brand": "Bradford White"
       },
       {
-        "service": "Water heater installed",
-        "minimum": 1800,
-        "maximum": 3400
+        "service": "50-gallon power-vent gas water heater",
+        "price": 3000,
+        "brand": "Bradford White"
       },
       {
-        "service": "Whole-home repipe",
-        "minimum": 9000,
-        "maximum": 22000
+        "service": "75-gallon gas water heater, standard vent",
+        "price": 3000,
+        "brand": "Bradford White"
+      },
+      {
+        "service": "75-gallon power-vent gas water heater",
+        "price": 5000,
+        "brand": "Bradford White"
+      },
+      {
+        "service": "Tankless water heater",
+        "price": 4500,
+        "brand": null,
+        "note": "Venting is priced separately."
+      },
+      {
+        "service": "Iron remover",
+        "price": 2765,
+        "brand": "Puritan"
+      },
+      {
+        "service": "Reverse osmosis drinking-water system",
+        "price": 1065,
+        "brand": "Puritan"
+      },
+      {
+        "service": "30,000-grain water softener",
+        "price": 2125,
+        "brand": "Puritan",
+        "note": "Includes a whole-house filter and salt."
+      },
+      {
+        "service": "45,000-grain water softener",
+        "price": 2450,
+        "brand": "Puritan"
       }
-    ]
+    ],
+    "unpriced_owner_items": [
+      "Glentronics Pro Series PS-C33 combination primary and battery-backup sump pump (no price given; quote on site)"
+    ],
+    "warranties": {
+      "puritan": "5-year manufacturer warranty; lifetime warranty on softener and iron-remover tanks.",
+      "bradford_white_water_heaters": "6 years on the tank and parts.",
+      "glentronics": "4 years when installed by a licensed plumber.",
+      "labor": "1-year workmanship guarantee."
+    },
+    "search_markup": "Not published as Offer, OfferCatalog, or priceRange markup. The owner has not approved an effective-date window or terms for machine-readable offers; scripts/sync-structured-content.mjs keeps OfferCatalog out of services.html.",
+    "history": "The $89–$22,000 ranges copied from the original demo site were retired before 2026-11-13 and are not used."
   },
   "claims_requiring_evidence": {
     "experience_and_owner_led_practice": {
@@ -362,11 +454,14 @@
       "Canonical website https://simplemanplumbing.tech/ (owner, 2026-11-04; live-verified 2026-11-13).",
       "Phone +1-765-860-8667 (BBB and Nextdoor, 2026-09-16).",
       "Hours: Monday–Friday, 8 a.m.–5 p.m. Visits by appointment (owner, 2026-09-16).",
-      "Published email service@simplemanplumbing.tech (owner, 2026-11-13); Purelymail mailbox redirecting to Dave's Gmail, delivery confirmed 2026-11-14; SPF, DKIM and DMARC in place 2026-11-16."
+      "Published email service@simplemanplumbing.tech (owner, 2026-11-13); Purelymail mailbox redirecting to Dave's Gmail, delivery confirmed 2026-11-14; SPF, DKIM and DMARC in place 2026-11-16.",
+      "Owner-confirmed installed prices (Dave, 2026-11-16), labelled \"Prices as of December 2026\", with what is included, brands, and warranties — see pricing.",
+      "Same day when available; after hours if needed (owner, 2026-08-18). Phrase as call to discuss availability; never 24/7.",
+      "Winter, water-hardness, permit, and Glentronics facts in authoritative_sources.winter_and_water_quality_2026_12_11."
     ],
     "rule": "Do not add a physical address, geographic coordinates, insurance or bonding claim, review markup, pricing figures, 24/7 or visit-window promises, or any other new operational promise without direct owner confirmation or an authoritative source."
   },
-  "last_reviewed": "2026-11-16",
+  "last_reviewed": "2026-12-11",
   "owner_copy_update_2026_11_13": {
     "published_email": "service@simplemanplumbing.tech",
     "decision": "Published contact address changes from sales@simplemanplumbing.net to service@simplemanplumbing.tech. An interim change to sales@simplemanplumbing.tech the same day was superseded.",
@@ -396,5 +491,15 @@
   "domains": {
     "simplemanplumbing.tech": "Registered through Vercel (bought 2026-09-23, auto-renew, expires 2027-09-23); DNS at Vercel.",
     "simplemanplumbing.net": "DNS at Wix (ns14/ns15.wixdns.net); www CNAME to cdn.webflow.com; redirects to .tech. A non-authoritative simplemanplumbing.net entry also exists in the Vercel team (added 2026-11-05)."
+  },
+  "owner_copy_update_2026_08_18": {
+    "source": "Owner email from Dave Kropczynski, 2026-08-18",
+    "statements": {
+      "availability": "Same day when available and after hours if needed. Published as \"call to discuss availability\"; no 24/7 promise.",
+      "sump_pump_scope": "Sump pump replacement with battery backup if needed upon diagnosis.",
+      "public_email": "simplemanplumbing@gmail.com may be displayed (not used on the site; service@simplemanplumbing.tech is published).",
+      "service_area_note": "Service area OK with Zionsville added."
+    },
+    "not_published": "The same email says \"licensed, bonded and insured\". Bonding and insurance stay off the site until separate evidence is recorded (see claims_requiring_evidence)."
   }
 }
