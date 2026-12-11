@@ -122,6 +122,11 @@ test("keeps the retired .net paths and the www host mapped onto the apex", async
 
   assert.equal(bySource.get("/contact")?.destination, "/contact.html", "the legacy Webflow /contact path must resolve");
   assert.equal(bySource.get("/residential")?.destination, "/services.html", "the legacy Webflow /residential path must resolve");
+  for (const [source, destination] of [["/about", "/about.html"], ["/services", "/services.html"], ["/areas", "/areas.html"], ["/prices", "/prices.html"], ["/pricing", "/prices.html"]]) {
+    assert.equal(bySource.get(source)?.destination, destination, `extensionless ${source} from the old site must not 404`);
+    assert.equal(bySource.get(source)?.permanent, true, `${source} must be a permanent redirect`);
+  }
+  assert.ok(!redirects.some((rule) => rule.source.startsWith("/api")), "redirects must never intercept the contact API");
   for (const source of ["/contact", "/residential"]) {
     assert.equal(bySource.get(source)?.permanent, true, `${source} must be a permanent redirect`);
   }
@@ -211,7 +216,6 @@ test("publishes the owner-confirmed installed prices without machine-readable of
       }
       assert.ok(!Object.hasOwn(node, "offers") && !Object.hasOwn(node, "priceRange"), `${file} must not publish offers or price ranges in markup`);
     }
-    assert.doesNotMatch(text, /\bbonded\b|\binsured\b/i, `${file} must not claim bonding or insurance`);
   }
 
   const prices = visibleText(await readFile(path.join(publicDirectory, "prices.html"), "utf8"));

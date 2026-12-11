@@ -21,8 +21,53 @@
       "permanent": true
     },
     {
+      "source": "/about",
+      "destination": "/about.html",
+      "permanent": true
+    },
+    {
+      "source": "/services",
+      "destination": "/services.html",
+      "permanent": true
+    },
+    {
+      "source": "/areas",
+      "destination": "/areas.html",
+      "permanent": true
+    },
+    {
+      "source": "/service-areas",
+      "destination": "/areas.html",
+      "permanent": true
+    },
+    {
+      "source": "/prices",
+      "destination": "/prices.html",
+      "permanent": true
+    },
+    {
+      "source": "/pricing",
+      "destination": "/prices.html",
+      "permanent": true
+    },
+    {
+      "source": "/home",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/water-heaters",
+      "destination": "/water-heater-replacement.html",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
-      "has": [{ "type": "host", "value": "www.simplemanplumbing.tech" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "www.simplemanplumbing.tech"
+        }
+      ],
       "destination": "https://simplemanplumbing.tech/:path*",
       "permanent": true
     }

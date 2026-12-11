@@ -266,7 +266,15 @@
         "county": "Boone County",
         "page": "/plumber-zionsville.html"
       }
-    ]
+    ],
+    "fortville_and_mccordsville": {
+      "added": "2026-12-11",
+      "page": "/plumber-fortville.html",
+      "county": "Hancock County",
+      "fortville_basis": "Business home base: BBB profile, Yahoo Local, and Nextdoor list Simple Man Plumbing in Fortville, IN; the homepage already says \"Rooted in Fortville\".",
+      "mccordsville_basis": "Adjacent town named in the approved keyword plan (Douglas Talley, 2026-12-11). PENDING owner confirmation that McCordsville is served.",
+      "schema_note": "Not added to the Organization areaServed list or the coverage map, which stay at 11 areas until the owner confirms."
+    }
   },
   "services": {
     "publication_status": "UNVERIFIED—DO NOT PUBLISH",
@@ -418,13 +426,16 @@
       "delivery_note": "Form posts to FormSubmit for simplemanplumbing@gmail.com; owner test submissions on 2026-11-13 and 2026-11-14 arrived in Dave's Gmail (owner-reported)."
     },
     "licenses_bonding_and_insurance": {
-      "publication_status": "APPROVED—AUTHORITATIVE SOURCE",
-      "observed_claim": "David Kropczynski holds Indiana Plumbing Contractor PC12300114 and Simple Man Plumbing holds Indiana Plumbing Corporation CO52600043, both active through 2027-12-31. The site no longer claims 'bonded' or 'insured'; do not reintroduce bonding or insurance claims without separate evidence.",
+      "publication_status": "APPROVED—OWNER CONFIRMED",
+      "observed_claim": "Licensed, bonded, and insured. David Kropczynski holds Indiana Plumbing Contractor PC12300114 and Simple Man Plumbing holds Indiana Plumbing Corporation CO52600043, both active through 2027-12-31.",
       "sources": [
         "public/index.html:284-287 (licensing FAQ)",
         "public/contact.html:34 (JSON-LD hasCredential)",
-        "Indiana PLA search (checked 2026-09-16; see authoritative_sources.indiana_plumbing_contractor)"
-      ]
+        "Indiana PLA search (checked 2026-09-16; see authoritative_sources.indiana_plumbing_contractor)",
+        "Owner email from Dave Kropczynski, 2026-08-18: \"yes licensed, bonded and insured PC12300114\"",
+        "Publication approved by Douglas Talley in the Claude Code session, 2026-12-11"
+      ],
+      "notes": "Bonding and insurance rest on the owner's written statement; no certificate is on file. Ask the owner for a certificate of insurance if a customer or platform requests proof."
     },
     "emergency_and_response_claims": {
       "publication_status": "RETIRED—NO LONGER ON SITE",
@@ -457,7 +468,8 @@
       "Published email service@simplemanplumbing.tech (owner, 2026-11-13); Purelymail mailbox redirecting to Dave's Gmail, delivery confirmed 2026-11-14; SPF, DKIM and DMARC in place 2026-11-16.",
       "Owner-confirmed installed prices (Dave, 2026-11-16), labelled \"Prices as of December 2026\", with what is included, brands, and warranties — see pricing.",
       "Same day when available; after hours if needed (owner, 2026-08-18). Phrase as call to discuss availability; never 24/7.",
-      "Winter, water-hardness, permit, and Glentronics facts in authoritative_sources.winter_and_water_quality_2026_12_11."
+      "Winter, water-hardness, permit, and Glentronics facts in authoritative_sources.winter_and_water_quality_2026_12_11.",
+      "Licensed, bonded, and insured (owner statement 2026-08-18; published 2026-12-11)."
     ],
     "rule": "Do not add a physical address, geographic coordinates, insurance or bonding claim, review markup, pricing figures, 24/7 or visit-window promises, or any other new operational promise without direct owner confirmation or an authoritative source."
   },
@@ -500,6 +512,6 @@
       "public_email": "simplemanplumbing@gmail.com may be displayed (not used on the site; service@simplemanplumbing.tech is published).",
       "service_area_note": "Service area OK with Zionsville added."
     },
-    "not_published": "The same email says \"licensed, bonded and insured\". Bonding and insurance stay off the site until separate evidence is recorded (see claims_requiring_evidence)."
+    "not_published": "Superseded 2026-12-11: \"licensed, bonded and insured\" is now published on the owner's 2026-08-18 statement (see claims_requiring_evidence.licenses_bonding_and_insurance)."
   }
 }
