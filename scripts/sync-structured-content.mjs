@@ -133,7 +133,7 @@ function glossaries(html) {
     name: decodeEntities(match[1]),
     terms: [...match[2].matchAll(/<dt>([\s\S]*?)<\/dt>\s*<dd>([\s\S]*?)<\/dd>/gi)].map((term) => ({
       name: textFromHtml(term[1]),
-      description: textFromHtml(term[2]),
+      description: textFromHtml(term[2]).replace(/\s+([.,;:!?])/g, "$1"),
     })),
   }));
 }
