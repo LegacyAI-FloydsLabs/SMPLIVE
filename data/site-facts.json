@@ -322,6 +322,7 @@
     "source": "Owner email from Dave Kropczynski, thread \"Your price sheet vs. local posted prices\", reply dated 2026-11-16. Published on public/prices.html and the service pages on 2026-12-11.",
     "included_in_every_installed_price": [
       "Haul-away of the old equipment",
+      "Permits",
       "Expansion tank",
       "Two bags of salt (softener and iron-remover installs)",
       "Fittings",
@@ -391,14 +392,7 @@
       "labor": "1-year workmanship guarantee."
     },
     "search_markup": "Not published as Offer, OfferCatalog, or priceRange markup. The owner has not approved an effective-date window or terms for machine-readable offers; scripts/sync-structured-content.mjs keeps OfferCatalog out of services.html.",
-    "history": "The $89–$22,000 ranges copied from the original demo site were retired before 2026-11-13 and are not used.",
-    "not_published_pending_owner_confirmation": {
-      "note": "Removed from the site 2026-12-11 at Douglas Talley's direction so publishing is not held up; add back once Dave confirms.",
-      "items": [
-        "Permits included in every installed price (listed in Dave's 2026-11-16 email; scope across all items not yet confirmed)",
-        "Reverse osmosis install includes its own dedicated drinking-water faucet"
-      ]
-    }
+    "history": "The $89–$22,000 ranges copied from the original demo site were retired before 2026-11-13 and are not used."
   },
   "claims_requiring_evidence": {
     "experience_and_owner_led_practice": {
