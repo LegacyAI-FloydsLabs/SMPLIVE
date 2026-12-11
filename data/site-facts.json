@@ -273,7 +273,7 @@
       "county": "Hancock County",
       "fortville_basis": "Business home base: BBB profile, Yahoo Local, and Nextdoor list Simple Man Plumbing in Fortville, IN; the homepage already says \"Rooted in Fortville\".",
       "mccordsville_basis": "McCordsville is served (confirmed by Douglas Talley for the owner, 2026-12-11).",
-      "schema_note": "Fortville/McCordsville page and links are live; the coverage map and Organization areaServed list still show the original 11 areas.",
+      "schema_note": "Fortville/McCordsville page and links are live. Organization areaServed now lists 13 areas (adds Fortville and McCordsville, Hancock County); Broad Ripple, Castleton and Keystone at the Crossing are typed Place inside Indianapolis. The coverage map still plots the original 11 pins.",
       "owner_residence": "Dave lives in Fortville (confirmed by Douglas Talley, 2026-12-11). Published as \"the plumber who answers lives up the road\"; no street address is published.",
       "seasonality": "Winter can be a busy season (confirmed by Douglas Talley, 2026-12-11). Published on the Fortville page."
     }
@@ -515,5 +515,48 @@
       "service_area_note": "Service area OK with Zionsville added."
     },
     "not_published": "Superseded 2026-12-11: \"licensed, bonded and insured\" is now published on the owner's 2026-08-18 statement (see claims_requiring_evidence.licenses_bonding_and_insurance)."
+  },
+  "seo_geo_update_2026_12_11": {
+    "summary": "GEO/SEO pass: bylines, short answers, tables, glossaries (DefinedTermSet), HowTo steps, TOCs and takeaways on guides; 24/7 emergency page; privacy and terms pages (noindex); Organization address is locality-only (Fortville, IN) with sameAs BBB, Facebook and Nextdoor.",
+    "external_sources": {
+      "doe_energy_saver_guide_2022": {
+        "url": "https://www.energy.gov/sites/default/files/2022-08/energy-saver-guide-2022.pdf",
+        "facts": [
+          "Most storage water heaters last 10-15 years; tankless can last more than 20 years.",
+          "Tankless is 24%-34% more energy efficient for homes using 41 gallons or less of hot water daily, and 8%-14% at around 86 gallons per day."
+        ],
+        "used_on": [
+          "/water-heater-replacement.html",
+          "/tankless-water-heater.html"
+        ]
+      },
+      "usgs_water_hardness": {
+        "url": "https://www.usgs.gov/water-science-school/science/hardness-water",
+        "facts": [
+          "0-60 mg/L soft; 61-120 moderately hard; 121-180 hard; over 180 very hard (as calcium carbonate).",
+          "1 grain per gallon = about 17.1 mg/L (standard conversion)."
+        ],
+        "used_on": [
+          "/water-softener-installation.html"
+        ]
+      },
+      "citizens_digindy_completion": {
+        "url": "https://blog.citizensenergygroup.com/news/citizens-energy-group-completes-construction-on-digindy-tunnel-system-looks-ahead-to-transformation-of-indianapolis-waterways",
+        "facts": [
+          "DigIndy construction completed at the end of 2025; the tunnel system is fully operational (Citizens release, 2026-01-08)."
+        ],
+        "used_on": [
+          "/plumber-indianapolis.html"
+        ]
+      }
+    },
+    "claim_softening": {
+      "carmel": "Polybutylene now 'some Carmel homes from the 1980s and early 90s'; backup sump pump 'worth evaluating for any home with a finished lower level'.",
+      "fishers": "Geist high water table limited to 'lots near Geist where the water table runs high'.",
+      "westfield": "'fastest-growing' replaced with 'one of the fastest-changing pieces of the map'; builder-warranty sentence clarified.",
+      "same_day": "'Same-day' badges now read 'Same-day when available' (areas page) or 'Open 24/7' (city hero tags)."
+    },
+    "not_added": "No testimonials, star ratings, awards, media mentions or response-time promises were added: none are verifiable from owner-confirmed or public sources as of 2026-12-11.",
+    "outdated_third_party_listings": "Nextdoor page still shows simplemanplumbing.net, a personal email address, old weekday/weekend hours and a street address (checked 2026-12-11); owner should update it."
   }
 }

@@ -300,7 +300,7 @@ test("each location page names its represented city in content, metadata, and JS
       structuredData.some(
         (item) =>
           includesType(item, "Service") &&
-          item.areaServed?.["@type"] === "City" &&
+          ["City", "Place"].includes(item.areaServed?.["@type"]) &&
           item.areaServed?.name === city,
       ),
       `${file} must expose ${city} as a Service area in the JSON-LD graph`,
@@ -419,9 +419,9 @@ test("keeps the flood guide and recovery path machine-readable", async () => {
   const floodNodes = graphNodes(floodHtml);
   const floodService = floodNodes.find((node) => includesType(node, "Service"));
   assert.ok(floodService, "the flood guide must identify its service topic");
-  assert.equal(floodService.areaServed?.length, 11, "the flood guide must connect to every represented service area");
+  assert.equal(floodService.areaServed?.length, 13, "the flood guide must connect to every represented service area");
   const floodOrganization = floodNodes.find((node) => includesType(node, "Organization"));
-  assert.equal(floodOrganization?.areaServed?.length, 11, "the flood guide organization must use the shared service-area list");
+  assert.equal(floodOrganization?.areaServed?.length, 13, "the flood guide organization must use the shared service-area list");
   const floodPerson = floodNodes.find((node) => includesType(node, "Person"));
   assert.equal(floodPerson?.hasCredential?.identifier, "PC12300114", "the flood guide must retain the verified individual credential");
   const article = floodNodes.find((node) => includesType(node, "BlogPosting"));
@@ -558,5 +558,85 @@ test("gives every homepage image a WebP source and explicit dimensions", async (
     } else {
       assert.doesNotMatch(picture, /fetchpriority=/, `${basename} must not compete with the hero image for priority`);
     }
+  }
+});
+
+test("trust pages and the 24/7 emergency page are linked from every page", async () => {
+  const files = (await readdir(publicDirectory)).filter((file) => file.endsWith(".html"));
+  for (const file of ["privacy.html", "terms.html", "emergency-plumber.html"]) {
+    assert.ok(files.includes(file), `${file} must exist`);
+  }
+  for (const file of files) {
+    const html = await readFile(path.join(publicDirectory, file), "utf8");
+    if (!/<footer class="air-foot">/.test(html)) continue;
+    assert.match(html, /href="privacy\.html">Privacy<\/a>/, `${file} footer must link the privacy policy`);
+    assert.match(html, /href="terms\.html">Terms<\/a>/, `${file} footer must link the terms`);
+    assert.match(html, /href="emergency-plumber\.html"/, `${file} footer must link 24/7 emergency plumbing`);
+  }
+  for (const file of ["privacy.html", "terms.html"]) {
+    assert.ok(isNoindex(await readFile(path.join(publicDirectory, file), "utf8")), `${file} must stay out of search results`);
+  }
+});
+
+test("the emergency page answers what to do and states 24/7 hours without promises it cannot keep", async () => {
+  const html = await readFile(path.join(publicDirectory, "emergency-plumber.html"), "utf8");
+  const text = visibleText(html);
+  assert.match(text, /open 24 hours a day, 7 days a week/i);
+  assert.match(text, /main shutoff/i);
+  assert.doesNotMatch(text, /within \d+ (?:minutes|hours)|guaranteed response|no extra charge/i, "no unconfirmed response-time or after-hours pricing claims");
+  const nodes = graphNodes(html);
+  assert.ok(nodes.some((node) => includesType(node, "Service") && node.hoursAvailable), "the emergency Service must state its hours");
+  assert.ok(nodes.some((node) => includesType(node, "HowTo") && node.step?.length >= 5), "the emergency steps must be marked up as HowTo");
+});
+
+test("organization schema carries locality, profiles, and the full service-area list", async () => {
+  const html = await readFile(path.join(publicDirectory, "index.html"), "utf8");
+  const organization = graphNodes(html).find((node) => includesType(node, "Organization"));
+  assert.equal(organization.address?.addressLocality, "Fortville");
+  assert.equal(organization.address?.streetAddress, undefined, "no street address is published");
+  for (const profile of ["bbb.org", "facebook.com", "nextdoor.com"]) {
+    assert.ok(organization.sameAs?.some((url) => url.includes(profile)), `sameAs must include ${profile}`);
+  }
+  const names = organization.areaServed.map((area) => area.name);
+  for (const name of ["Fortville", "McCordsville", "Indianapolis"]) assert.ok(names.includes(name), `areaServed must include ${name}`);
+  for (const neighborhood of ["Broad Ripple", "Castleton", "Keystone at the Crossing"]) {
+    const node = organization.areaServed.find((area) => area.name === neighborhood);
+    assert.equal(node?.["@type"], "Place", `${neighborhood} is a neighborhood, not a city`);
+    assert.equal(node?.containedInPlace?.name, "Indianapolis");
+  }
+});
+
+test("reference blocks are mirrored in structured data", async () => {
+  const files = (await readdir(publicDirectory)).filter((file) => file.endsWith(".html"));
+  let glossaryPages = 0;
+  for (const file of files) {
+    const html = await readFile(path.join(publicDirectory, file), "utf8");
+    const nodes = graphNodes(html);
+    const glossaries = [...html.matchAll(/<dl class="glossary" data-glossary="[^"]+">/g)].length;
+    assert.equal(nodes.filter((node) => includesType(node, "DefinedTermSet")).length, glossaries, `${file} glossary schema must match visible glossaries`);
+    const howTos = [...html.matchAll(/<ol class="steps-list" data-howto="[^"]+">/g)].length;
+    assert.equal(nodes.filter((node) => includesType(node, "HowTo")).length, howTos, `${file} HowTo schema must match visible step lists`);
+    if (glossaries) glossaryPages += 1;
+    if (/<p class="byline">/.test(html)) {
+      const webPage = nodes.find((node) => includesType(node, "WebPage"));
+      assert.equal(webPage?.author?.["@id"], "https://simplemanplumbing.tech/#david-kropczynski", `${file} byline must be reflected as WebPage author`);
+    }
+    for (const table of html.match(/<table\b[\s\S]*?<\/table>/g) ?? []) {
+      assert.match(table, /<caption>/, `${file} tables need a caption`);
+      assert.match(table, /<th scope="col">/, `${file} tables need column headers`);
+    }
+  }
+  assert.ok(glossaryPages >= 15, "service pages, guides, and location pages carry plain-language definitions");
+});
+
+test("no stale or overstated local claims remain", async () => {
+  const files = (await readdir(publicDirectory)).filter((file) => file.endsWith(".html"));
+  for (const file of files) {
+    const text = visibleText(await readFile(path.join(publicDirectory, file), "utf8"));
+    assert.doesNotMatch(text, /until the DigIndy tunnels finish/i, `${file}: DigIndy was completed at the end of 2025`);
+    assert.doesNotMatch(text, /Book a Indianapolis/i, `${file}: grammar`);
+    assert.doesNotMatch(text, /Open the spec/i, `${file}: link text must describe its destination`);
+    assert.doesNotMatch(text, /fastest-growing/i, `${file}: unsourced superlative`);
+    assert.doesNotMatch(text, /Same-day(?! when available)/, `${file}: same-day is offered when available, not promised`);
   }
 });

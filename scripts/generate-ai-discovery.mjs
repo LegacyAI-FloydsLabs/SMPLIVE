@@ -19,6 +19,7 @@ const pageDescriptions = {
   "tankless-water-heater.html": "Tankless water heater installation: installed price, venting, gas-supply and hard-water considerations.",
   "water-softener-installation.html": "Puritan water softener installation: installed prices, sizing, and published local water-hardness figures.",
   "water-filtration.html": "Puritan iron removers and reverse osmosis drinking-water systems: installed prices and when each fits.",
+  "emergency-plumber.html": "24/7 emergency plumbing for Indianapolis-area homes: what to do first, common emergencies, and what happens when you call.",
   "winter-plumbing-frozen-pipes.html": "Sourced guidance on preventing, thawing, and responding to frozen and burst pipes in Indianapolis-area homes.",
 };
 

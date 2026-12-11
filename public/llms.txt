@@ -11,10 +11,11 @@
 
 ## Core pages
 
-- [Indianapolis Plumbing | Simple Man Plumbing](https://simplemanplumbing.tech/) — Overview of Simple Man Plumbing, its approach, and its service-area links.
-- [Indianapolis Plumber | Simple Man Plumbing](https://simplemanplumbing.tech/about.html) — Background, working approach, and homeowner-focused commitments.
+- [Indianapolis Plumber, Open 24/7 | Simple Man Plumbing](https://simplemanplumbing.tech/) — Overview of Simple Man Plumbing, its approach, and its service-area links.
+- [Dave Kropczynski, Indianapolis Plumber | Simple Man Plumbing](https://simplemanplumbing.tech/about.html) — Background, working approach, and homeowner-focused commitments.
 - [Indianapolis Service Areas | Simple Man Plumbing](https://simplemanplumbing.tech/areas.html) — Service-area index with links to each represented community.
-- [Indianapolis Plumbing Contact | Simple Man Plumbing](https://simplemanplumbing.tech/contact.html) — Contact options and appointment-request information.
+- [Contact an Indianapolis Plumber 24/7 | Simple Man Plumbing](https://simplemanplumbing.tech/contact.html) — Contact options and appointment-request information.
+- [24/7 Emergency Plumber Indianapolis | Simple Man Plumbing](https://simplemanplumbing.tech/emergency-plumber.html) — 24/7 emergency plumbing for Indianapolis-area homes: what to do first, common emergencies, and what happens when you call.
 - [Indianapolis Sump Pumps | Simple Man Plumbing](https://simplemanplumbing.tech/flood-prevention-sump-pumps.html) — Flood-prevention, sump-pump, drainage, and backup-readiness guidance for Indiana homeowners.
 - [Plumbing Prices in Indianapolis | Simple Man Plumbing](https://simplemanplumbing.tech/prices.html) — Owner-published installed prices (as of December 2026) for water heaters, tankless, softeners, iron removers, and reverse osmosis, with what each price includes.
 - [Indianapolis Plumbing Services | Simple Man Plumbing](https://simplemanplumbing.tech/services.html) — Residential plumbing services, work categories, and a clear-pricing approach.

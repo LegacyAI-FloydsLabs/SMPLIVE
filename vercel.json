@@ -70,6 +70,31 @@
       ],
       "destination": "https://simplemanplumbing.tech/:path*",
       "permanent": true
+    },
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/emergency",
+      "destination": "/emergency-plumber.html",
+      "permanent": true
+    },
+    {
+      "source": "/emergency-plumber",
+      "destination": "/emergency-plumber.html",
+      "permanent": true
+    },
+    {
+      "source": "/privacy",
+      "destination": "/privacy.html",
+      "permanent": true
+    },
+    {
+      "source": "/terms",
+      "destination": "/terms.html",
+      "permanent": true
     }
   ]
 }
