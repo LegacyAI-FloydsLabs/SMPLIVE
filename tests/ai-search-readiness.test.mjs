@@ -122,6 +122,11 @@ test("keeps the retired .net paths and the www host mapped onto the apex", async
 
   assert.equal(bySource.get("/contact")?.destination, "/contact.html", "the legacy Webflow /contact path must resolve");
   assert.equal(bySource.get("/residential")?.destination, "/services.html", "the legacy Webflow /residential path must resolve");
+  for (const [source, destination] of [["/about", "/about.html"], ["/services", "/services.html"], ["/areas", "/areas.html"], ["/prices", "/prices.html"], ["/pricing", "/prices.html"]]) {
+    assert.equal(bySource.get(source)?.destination, destination, `extensionless ${source} from the old site must not 404`);
+    assert.equal(bySource.get(source)?.permanent, true, `${source} must be a permanent redirect`);
+  }
+  assert.ok(!redirects.some((rule) => rule.source.startsWith("/api")), "redirects must never intercept the contact API");
   for (const source of ["/contact", "/residential"]) {
     assert.equal(bySource.get(source)?.permanent, true, `${source} must be a permanent redirect`);
   }
@@ -176,17 +181,63 @@ test("keeps the mobile single-column grid declaration attached to its full selec
   assert.doesNotMatch(pricingCellRule[1], /grid-template-columns/, "the pricing-cell rule must not also carry the shared grid declaration");
 });
 
-test("makes storm and sump-pump help prominent from the homepage", async () => {
+test("makes winter, frozen-pipe, and sump help prominent from the homepage", async () => {
   const home = await readFile(path.join(publicDirectory, "index.html"), "utf8");
 
-  assert.match(visibleText(home), /Water getting where it shouldn/i);
-  assert.match(visibleText(home), /wet basement, sewer-backup concern, no-water issue, or sump-pump problem/i);
-  assert.match(visibleText(home), /Four practical places to start before the next downpour/i);
-  for (const topic of ["Test the whole sump-pump cycle", "Keep discharge water away", "Check the water coming from above", "Plan for the failure point"]) {
+  assert.match(visibleText(home), /No water, or water where it shouldn/i);
+  assert.match(visibleText(home), /A frozen line, a burst pipe, a water heater that quit in the cold, or a sump discharge iced shut/i);
+  assert.match(visibleText(home), /Four practical places to start before the next hard freeze/i);
+  for (const topic of ["Shut down the hose bibs", "Let warm air reach the pipes", "Find the main shutoff now", "Follow the sump line outside"]) {
     assert.match(visibleText(home), new RegExp(topic, "i"));
   }
+  assert.match(visibleText(home), /Open 24 hours/i, "hours must match the Google Business Profile (24/7)");
+  assert.doesNotMatch(visibleText(home), /Visits by appointment|Mon – Fri/i, "old weekday-only hours must not return");
   assert.match(home, /href=["']tel:7658608667["']/i);
+  assert.match(home, /href=["']winter-plumbing-frozen-pipes\.html["']/i);
   assert.match(home, /href=["']flood-prevention-sump-pumps\.html["']/i);
+  assert.match(home, /href=["']prices\.html["']/i);
+});
+
+test("publishes the owner-confirmed installed prices without machine-readable offers", async () => {
+  const expectations = {
+    "prices.html": ["$1,600", "$2,000", "$3,000", "$5,000", "$4,500", "$2,125", "$2,450", "$2,765", "$1,065"],
+    "water-heater-replacement.html": ["$1,600", "$2,000", "$3,000", "$5,000"],
+    "tankless-water-heater.html": ["$4,500"],
+    "water-softener-installation.html": ["$2,125", "$2,450"],
+    "water-filtration.html": ["$2,765", "$1,065"],
+  };
+  for (const [file, prices] of Object.entries(expectations)) {
+    const html = await readFile(path.join(publicDirectory, file), "utf8");
+    const text = visibleText(html);
+    assert.match(text, /Prices as of December 2026/, `${file} must date its prices`);
+    for (const price of prices) assert.ok(text.includes(price), `${file} must show ${price}`);
+    for (const node of graphNodes(html)) {
+      for (const forbidden of ["Offer", "OfferCatalog", "AggregateOffer"]) {
+        assert.ok(!includesType(node, forbidden), `${file} must not publish ${forbidden} markup`);
+      }
+      assert.ok(!Object.hasOwn(node, "offers") && !Object.hasOwn(node, "priceRange"), `${file} must not publish offers or price ranges in markup`);
+    }
+  }
+
+  const prices = visibleText(await readFile(path.join(publicDirectory, "prices.html"), "utf8"));
+  for (const included of ["Haul-away", "Permit", "Expansion tank", "Installed to code"]) {
+    assert.match(prices, new RegExp(included, "i"), `the price list must say what is included: ${included}`);
+  }
+  assert.match(prices, /Venting priced separately/i, "tankless venting must be called out as extra");
+});
+
+test("keeps the frozen-pipe guide sourced and structured", async () => {
+  const html = await readFile(path.join(publicDirectory, "winter-plumbing-frozen-pipes.html"), "utf8");
+  const nodes = graphNodes(html);
+  const article = nodes.find((node) => includesType(node, "BlogPosting"));
+  assert.ok(article, "the winter guide must identify its article content");
+  assert.match(article.dateModified, /^\d{4}-\d{2}-\d{2}$/);
+  assert.ok(nodes.some((node) => includesType(node, "FAQPage")), "the winter guide FAQ must be structured");
+  assert.match(html, /href=["']https:\/\/info\.citizensenergygroup\.com\/safety\/water\/frozen-pipes["']/);
+  assert.match(html, /href=["']https:\/\/www\.redcross\.org\/[^"']*frozen-pipes\.html["']/);
+  for (const phrase of ["main shutoff", "hose bib", "55", "open flame", "licensed plumber"]) {
+    assert.match(visibleText(html), new RegExp(phrase, "i"), `the winter guide must cover ${phrase}`);
+  }
 });
 
 test("sitemap covers every public HTML page exactly once", async () => {
@@ -249,7 +300,7 @@ test("each location page names its represented city in content, metadata, and JS
       structuredData.some(
         (item) =>
           includesType(item, "Service") &&
-          item.areaServed?.["@type"] === "City" &&
+          ["City", "Place"].includes(item.areaServed?.["@type"]) &&
           item.areaServed?.name === city,
       ),
       `${file} must expose ${city} as a Service area in the JSON-LD graph`,
@@ -264,6 +315,8 @@ test("each location page names its represented city in content, metadata, and JS
       /(?:flood|sump pump|wet basement|sewer backup)/i,
       `${file} must give local visitors a visible flood-readiness path`,
     );
+    assert.match(html, /href=["']winter-plumbing-frozen-pipes\.html["']/i, `${file} must connect the local page to the frozen-pipe guide`);
+    assert.match(html, /href=["']prices\.html["']/i, `${file} must link to the published price list`);
   }
 });
 
@@ -366,9 +419,9 @@ test("keeps the flood guide and recovery path machine-readable", async () => {
   const floodNodes = graphNodes(floodHtml);
   const floodService = floodNodes.find((node) => includesType(node, "Service"));
   assert.ok(floodService, "the flood guide must identify its service topic");
-  assert.equal(floodService.areaServed?.length, 11, "the flood guide must connect to every represented service area");
+  assert.equal(floodService.areaServed?.length, 13, "the flood guide must connect to every represented service area");
   const floodOrganization = floodNodes.find((node) => includesType(node, "Organization"));
-  assert.equal(floodOrganization?.areaServed?.length, 11, "the flood guide organization must use the shared service-area list");
+  assert.equal(floodOrganization?.areaServed?.length, 13, "the flood guide organization must use the shared service-area list");
   const floodPerson = floodNodes.find((node) => includesType(node, "Person"));
   assert.equal(floodPerson?.hasCredential?.identifier, "PC12300114", "the flood guide must retain the verified individual credential");
   const article = floodNodes.find((node) => includesType(node, "BlogPosting"));
@@ -379,7 +432,7 @@ test("keeps the flood guide and recovery path machine-readable", async () => {
     assert.match(visibleText(floodHtml), new RegExp(phrase, "i"), `the flood guide must visibly cover ${phrase}`);
   }
 
-  assert.match(visibleText(servicesHtml), /Last updated:\s*August 17, 2026/i);
+  assert.match(visibleText(servicesHtml), /Last updated:\s*December 11, 2026/i);
   assert.ok(!graphNodes(servicesHtml).some((node) => includesType(node, "OfferCatalog")), "services must not expose unapproved price offers in search markup");
 
   assert.match(notFoundHtml, /<meta name="robots" content="noindex, follow">/i);
@@ -505,5 +558,92 @@ test("gives every homepage image a WebP source and explicit dimensions", async (
     } else {
       assert.doesNotMatch(picture, /fetchpriority=/, `${basename} must not compete with the hero image for priority`);
     }
+  }
+});
+
+test("trust pages and the 24/7 emergency page are linked from every page", async () => {
+  const files = (await readdir(publicDirectory)).filter((file) => file.endsWith(".html"));
+  for (const file of ["privacy.html", "terms.html", "emergency-plumber.html"]) {
+    assert.ok(files.includes(file), `${file} must exist`);
+  }
+  for (const file of files) {
+    const html = await readFile(path.join(publicDirectory, file), "utf8");
+    if (!/<footer class="air-foot">/.test(html)) continue;
+    assert.match(html, /href="privacy\.html">Privacy<\/a>/, `${file} footer must link the privacy policy`);
+    assert.match(html, /href="terms\.html">Terms<\/a>/, `${file} footer must link the terms`);
+    assert.match(html, /href="emergency-plumber\.html"/, `${file} footer must link 24/7 emergency plumbing`);
+  }
+  for (const file of ["privacy.html", "terms.html"]) {
+    assert.ok(isNoindex(await readFile(path.join(publicDirectory, file), "utf8")), `${file} must stay out of search results`);
+  }
+});
+
+test("the emergency page answers what to do and states 24/7 hours without promises it cannot keep", async () => {
+  const html = await readFile(path.join(publicDirectory, "emergency-plumber.html"), "utf8");
+  const text = visibleText(html);
+  assert.match(text, /open 24 hours a day, 7 days a week/i);
+  assert.match(text, /main shutoff/i);
+  assert.doesNotMatch(text, /within \d+ (?:minutes|hours)|guaranteed response|no extra charge/i, "no unconfirmed response-time or after-hours pricing claims");
+  const nodes = graphNodes(html);
+  assert.ok(nodes.some((node) => includesType(node, "Service") && node.hoursAvailable), "the emergency Service must state its hours");
+  assert.ok(nodes.some((node) => includesType(node, "HowTo") && node.step?.length >= 5), "the emergency steps must be marked up as HowTo");
+});
+
+test("organization schema carries locality, profiles, and the full service-area list", async () => {
+  const html = await readFile(path.join(publicDirectory, "index.html"), "utf8");
+  const organization = graphNodes(html).find((node) => includesType(node, "Organization"));
+  assert.equal(organization.address?.addressLocality, "Fortville");
+  assert.equal(organization.address?.streetAddress, undefined, "no street address is published");
+  for (const profile of ["bbb.org", "facebook.com", "nextdoor.com"]) {
+    assert.ok(organization.sameAs?.some((url) => url.includes(profile)), `sameAs must include ${profile}`);
+  }
+  for (const file of (await readdir(publicDirectory)).filter((name) => name.endsWith(".html"))) {
+    for (const node of graphNodes(await readFile(path.join(publicDirectory, file), "utf8"))) {
+      if (Array.isArray(node.areaServed)) {
+        assert.deepEqual(node.areaServed, organization.areaServed, `${file} ${node["@id"]} must use the shared service-area list`);
+      }
+    }
+  }
+  const names = organization.areaServed.map((area) => area.name);
+  for (const name of ["Fortville", "McCordsville", "Indianapolis"]) assert.ok(names.includes(name), `areaServed must include ${name}`);
+  for (const neighborhood of ["Broad Ripple", "Castleton", "Keystone at the Crossing"]) {
+    const node = organization.areaServed.find((area) => area.name === neighborhood);
+    assert.equal(node?.["@type"], "Place", `${neighborhood} is a neighborhood, not a city`);
+    assert.equal(node?.containedInPlace?.name, "Indianapolis");
+  }
+});
+
+test("reference blocks are mirrored in structured data", async () => {
+  const files = (await readdir(publicDirectory)).filter((file) => file.endsWith(".html"));
+  let glossaryPages = 0;
+  for (const file of files) {
+    const html = await readFile(path.join(publicDirectory, file), "utf8");
+    const nodes = graphNodes(html);
+    const glossaries = [...html.matchAll(/<dl class="glossary" data-glossary="[^"]+">/g)].length;
+    assert.equal(nodes.filter((node) => includesType(node, "DefinedTermSet")).length, glossaries, `${file} glossary schema must match visible glossaries`);
+    const howTos = [...html.matchAll(/<ol class="steps-list" data-howto="[^"]+">/g)].length;
+    assert.equal(nodes.filter((node) => includesType(node, "HowTo")).length, howTos, `${file} HowTo schema must match visible step lists`);
+    if (glossaries) glossaryPages += 1;
+    if (/<p class="byline">/.test(html)) {
+      const webPage = nodes.find((node) => includesType(node, "WebPage"));
+      assert.equal(webPage?.author?.["@id"], "https://simplemanplumbing.tech/#david-kropczynski", `${file} byline must be reflected as WebPage author`);
+    }
+    for (const table of html.match(/<table\b[\s\S]*?<\/table>/g) ?? []) {
+      assert.match(table, /<caption>/, `${file} tables need a caption`);
+      assert.match(table, /<th scope="col">/, `${file} tables need column headers`);
+    }
+  }
+  assert.ok(glossaryPages >= 15, "service pages, guides, and location pages carry plain-language definitions");
+});
+
+test("no stale or overstated local claims remain", async () => {
+  const files = (await readdir(publicDirectory)).filter((file) => file.endsWith(".html"));
+  for (const file of files) {
+    const text = visibleText(await readFile(path.join(publicDirectory, file), "utf8"));
+    assert.doesNotMatch(text, /until the DigIndy tunnels finish/i, `${file}: DigIndy was completed at the end of 2025`);
+    assert.doesNotMatch(text, /Book a Indianapolis/i, `${file}: grammar`);
+    assert.doesNotMatch(text, /Open the spec/i, `${file}: link text must describe its destination`);
+    assert.doesNotMatch(text, /fastest-growing/i, `${file}: unsourced superlative`);
+    assert.doesNotMatch(text, /Same-day(?! when available)/, `${file}: same-day is offered when available, not promised`);
   }
 });

@@ -4,6 +4,14 @@ import { fileURLToPath } from "node:url";
 
 const siteRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const publicDirectory = path.join(siteRoot, "public");
+const indianapolisCity = {
+  "@type": "City",
+  name: "Indianapolis",
+  containedInPlace: { "@type": "AdministrativeArea", name: "Marion County, IN" },
+};
+// Broad Ripple, Castleton and Keystone at the Crossing are Indianapolis
+// neighborhoods, not municipalities, so they are typed Place inside the city.
+const neighborhoods = new Set(["Broad Ripple", "Castleton", "Keystone at the Crossing"]);
 const serviceAreas = [
   ["Indianapolis", "Marion County, IN"],
   ["Carmel", "Hamilton County, IN"],
@@ -16,11 +24,29 @@ const serviceAreas = [
   ["Pendleton", "Madison County, IN"],
   ["Greenwood", "Johnson County, IN"],
   ["Zionsville", "Boone County, IN"],
-].map(([name, county]) => ({
-  "@type": "City",
-  name,
-  containedInPlace: { "@type": "AdministrativeArea", name: county },
-}));
+  ["Fortville", "Hancock County, IN"],
+  ["McCordsville", "Hancock County, IN"],
+].map(([name, county]) => areaNode(name, county));
+
+function areaNode(name, county) {
+  return neighborhoods.has(name)
+    ? { "@type": "Place", name, containedInPlace: indianapolisCity }
+    : { "@type": "City", name, containedInPlace: { "@type": "AdministrativeArea", name: county } };
+}
+
+const canonicalBase = "https://simplemanplumbing.tech";
+const sameAs = [
+  "https://www.bbb.org/us/in/fortville/profile/plumber/simple-man-plumbing-llc-0382-90071735",
+  "https://www.facebook.com/profile.php?id=61587407382560",
+  "https://nextdoor.com/pages/simple-man-plumbing-fortville-in/",
+];
+// Locality only: no street address is published (registry: business_identity).
+const businessAddress = {
+  "@type": "PostalAddress",
+  addressLocality: "Fortville",
+  addressRegion: "IN",
+  addressCountry: "US",
+};
 const davidCredential = {
   "@type": "EducationalOccupationalCredential",
   credentialCategory: "Indiana Plumbing Contractor license",
@@ -93,6 +119,40 @@ function mainWordCount(html) {
   return textFromHtml(main).match(/[A-Za-z0-9]+(?:['’.-][A-Za-z0-9]+)*/g)?.length ?? 0;
 }
 
+function sitemapDates(xml) {
+  const dates = new Map();
+  for (const [, loc, lastmod] of xml.matchAll(/<loc>([^<]+)<\/loc>\s*<lastmod>([^<]+)<\/lastmod>/g)) {
+    const file = loc.replace(`${canonicalBase}/`, "") || "index.html";
+    dates.set(file, lastmod);
+  }
+  return dates;
+}
+
+function glossaries(html) {
+  return [...html.matchAll(/<dl class="glossary" data-glossary="([^"]+)">([\s\S]*?)<\/dl>/gi)].map((match) => ({
+    name: decodeEntities(match[1]),
+    terms: [...match[2].matchAll(/<dt>([\s\S]*?)<\/dt>\s*<dd>([\s\S]*?)<\/dd>/gi)].map((term) => ({
+      name: textFromHtml(term[1]),
+      description: textFromHtml(term[2]).replace(/\s+([.,;:!?])/g, "$1"),
+    })),
+  }));
+}
+
+function howTos(html) {
+  return [...html.matchAll(/<ol class="steps-list" data-howto="([^"]+)">([\s\S]*?)<\/ol>/gi)].map((match) => ({
+    name: decodeEntities(match[1]),
+    steps: [...match[2].matchAll(/<li>\s*<strong>([\s\S]*?)<\/strong>([\s\S]*?)<\/li>/gi)].map((step) => ({
+      name: textFromHtml(step[1]).replace(/\.$/, ""),
+      text: textFromHtml(`${step[1]} ${step[2]}`).replace(/\s+([.,;:!?])/g, "$1"),
+    })),
+  }));
+}
+
+function slug(value) {
+  return value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+}
+
+const lastModified = sitemapDates(await readFile(path.join(publicDirectory, "sitemap.xml"), "utf8"));
 const files = (await readdir(publicDirectory)).filter((file) => file.endsWith(".html"));
 let changedFiles = 0;
 
@@ -112,19 +172,28 @@ for (const file of files) {
   if (webPage) {
     if (title) webPage.name = title;
     if (description) webPage.description = description;
+    const modified = lastModified.get(file);
+    if (modified) webPage.dateModified = modified;
+    if (/<p class="byline">/.test(html)) {
+      webPage.author = { "@id": `${canonicalBase}/#david-kropczynski` };
+      webPage.reviewedBy = { "@id": `${canonicalBase}/#david-kropczynski` };
+    }
     changed = true;
   }
 
   for (const organization of graph.filter((node) => hasType(node, "Organization"))) {
-    organization.description = "Residential plumbing for Indianapolis and nearby communities. Owner-led.";
+    organization.description = "Licensed, owner-led residential plumber based in Fortville, Indiana, serving Indianapolis and the Northside. Open 24 hours, 7 days a week.";
     delete organization.priceRange;
-    // Business hours confirmed by the owner on 2026-09-16; visits by appointment.
+    organization.address = businessAddress;
+    organization.areaServed = serviceAreas;
+    organization.sameAs = sameAs;
+    organization.knowsAbout = davidExpertise;
+    // Open 24 hours, 7 days a week, matching the Google Business Profile (directive 2026-12-11).
     organization.openingHoursSpecification = {
       "@type": "OpeningHoursSpecification",
-      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-      opens: "08:00",
-      closes: "17:00",
-      description: "Visits by appointment.",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+      opens: "00:00",
+      closes: "23:59",
     };
     changed = true;
   }
@@ -142,8 +211,53 @@ for (const file of files) {
 
   for (const person of graph.filter((node) => hasType(node, "Person") && node.name === "David Kropczynski")) {
     person.knowsAbout = davidExpertise;
+    person.url = `${canonicalBase}/about.html`;
+    person.image = `${canonicalBase}/assets/dave-portrait.jpg`;
     changed = true;
   }
+
+  // Neighborhood pages describe an Indianapolis neighborhood, not a city.
+  for (const service of graph.filter((node) => hasType(node, "Service"))) {
+    const area = service.areaServed;
+    if (Array.isArray(area)) {
+      service.areaServed = serviceAreas;
+      changed = true;
+    } else if (area && neighborhoods.has(area.name)) {
+      service.areaServed = areaNode(area.name);
+      changed = true;
+    }
+  }
+
+  const pageId = webPage?.["@id"];
+  const generatedIds = new Set();
+  for (const glossary of glossaries(html)) {
+    const id = `${webPage?.url}#terms-${slug(glossary.name)}`;
+    generatedIds.add(id);
+    graph = graph.filter((node) => node["@id"] !== id);
+    graph.push({
+      "@type": "DefinedTermSet",
+      "@id": id,
+      name: glossary.name,
+      isPartOf: pageId ? { "@id": pageId } : undefined,
+      hasDefinedTerm: glossary.terms.map((term) => ({ "@type": "DefinedTerm", name: term.name, description: term.description })),
+    });
+  }
+  for (const howTo of howTos(html)) {
+    const id = `${webPage?.url}#howto-${slug(howTo.name)}`;
+    generatedIds.add(id);
+    graph = graph.filter((node) => node["@id"] !== id);
+    graph.push({
+      "@type": "HowTo",
+      "@id": id,
+      name: howTo.name,
+      isPartOf: pageId ? { "@id": pageId } : undefined,
+      step: howTo.steps.map((step, index) => ({ "@type": "HowToStep", position: index + 1, name: step.name, text: step.text })),
+    });
+  }
+  // Drop generated nodes whose source block no longer exists on the page.
+  graph = graph.filter((node) => !(hasType(node, "DefinedTermSet") || hasType(node, "HowTo")) || generatedIds.has(node["@id"]));
+  document["@graph"] = graph;
+  changed = true;
 
   let faqPage = graph.find((node) => hasType(node, "FAQPage"));
   const faqs = visibleFaqs(html);
@@ -177,10 +291,8 @@ for (const file of files) {
   }
 
   if (file === "flood-prevention-sump-pumps.html") {
-    const organization = graph.find((node) => hasType(node, "Organization"));
     const person = graph.find((node) => hasType(node, "Person") && node.name === "David Kropczynski");
     const service = graph.find((node) => hasType(node, "Service"));
-    if (organization) organization.areaServed = serviceAreas;
     if (person) person.hasCredential = davidCredential;
     if (service) service.areaServed = serviceAreas;
     changed = true;

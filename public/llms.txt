@@ -11,12 +11,19 @@
 
 ## Core pages
 
-- [Indianapolis Plumbing | Simple Man Plumbing](https://simplemanplumbing.tech/) — Overview of Simple Man Plumbing, its approach, and its service-area links.
-- [Indianapolis Plumber | Simple Man Plumbing](https://simplemanplumbing.tech/about.html) — Background, working approach, and homeowner-focused commitments.
+- [Indianapolis Plumber, Open 24/7 | Simple Man Plumbing](https://simplemanplumbing.tech/) — Overview of Simple Man Plumbing, its approach, and its service-area links.
+- [Dave Kropczynski, Indianapolis Plumber | Simple Man Plumbing](https://simplemanplumbing.tech/about.html) — Background, working approach, and homeowner-focused commitments.
 - [Indianapolis Service Areas | Simple Man Plumbing](https://simplemanplumbing.tech/areas.html) — Service-area index with links to each represented community.
-- [Indianapolis Plumbing Contact | Simple Man Plumbing](https://simplemanplumbing.tech/contact.html) — Contact options and appointment-request information.
+- [Contact an Indianapolis Plumber 24/7 | Simple Man Plumbing](https://simplemanplumbing.tech/contact.html) — Contact options and appointment-request information.
+- [24/7 Emergency Plumber Indianapolis | Simple Man Plumbing](https://simplemanplumbing.tech/emergency-plumber.html) — 24/7 emergency plumbing for Indianapolis-area homes: what to do first, common emergencies, and what happens when you call.
 - [Indianapolis Sump Pumps | Simple Man Plumbing](https://simplemanplumbing.tech/flood-prevention-sump-pumps.html) — Flood-prevention, sump-pump, drainage, and backup-readiness guidance for Indiana homeowners.
+- [Plumbing Prices in Indianapolis | Simple Man Plumbing](https://simplemanplumbing.tech/prices.html) — Owner-published installed prices (as of December 2026) for water heaters, tankless, softeners, iron removers, and reverse osmosis, with what each price includes.
 - [Indianapolis Plumbing Services | Simple Man Plumbing](https://simplemanplumbing.tech/services.html) — Residential plumbing services, work categories, and a clear-pricing approach.
+- [Tankless Water Heaters, Indianapolis | Simple Man Plumbing](https://simplemanplumbing.tech/tankless-water-heater.html) — Tankless water heater installation: installed price, venting, gas-supply and hard-water considerations.
+- [Iron Removal & Reverse Osmosis | Simple Man Plumbing](https://simplemanplumbing.tech/water-filtration.html) — Puritan iron removers and reverse osmosis drinking-water systems: installed prices and when each fits.
+- [Water Heater Replacement Indianapolis | Simple Man Plumbing](https://simplemanplumbing.tech/water-heater-replacement.html) — Bradford White tank water heater replacement: installed prices, venting options, warning signs, and Indianapolis permit rules.
+- [Water Softeners in Indianapolis | Simple Man Plumbing](https://simplemanplumbing.tech/water-softener-installation.html) — Puritan water softener installation: installed prices, sizing, and published local water-hardness figures.
+- [Frozen Pipes in Indianapolis | Simple Man Plumbing](https://simplemanplumbing.tech/winter-plumbing-frozen-pipes.html) — Sourced guidance on preventing, thawing, and responding to frozen and burst pipes in Indianapolis-area homes.
 
 ## Service-area pages
 
@@ -24,6 +31,7 @@
 - [Plumber in Carmel, IN - Simple Man Plumbing](https://simplemanplumbing.tech/plumber-carmel.html) — Local service-area information.
 - [Plumber in Castleton, IN - Simple Man Plumbing](https://simplemanplumbing.tech/plumber-castleton.html) — Local service-area information.
 - [Plumber in Fishers, IN - Simple Man Plumbing](https://simplemanplumbing.tech/plumber-fishers.html) — Local service-area information.
+- [Plumber in Fortville, IN - Simple Man Plumbing](https://simplemanplumbing.tech/plumber-fortville.html) — Local service-area information.
 - [Plumber in Greenwood, IN - Simple Man Plumbing](https://simplemanplumbing.tech/plumber-greenwood.html) — Local service-area information.
 - [Plumber in Indianapolis, IN - Simple Man Plumbing](https://simplemanplumbing.tech/plumber-indianapolis.html) — Local service-area information.
 - [Keystone at Crossing Plumber | Simple Man Plumbing](https://simplemanplumbing.tech/plumber-keystone.html) — Local service-area information.
@@ -34,4 +42,4 @@
 
 ## Use and scope
 
-Use the linked page that directly addresses the question. Service areas describe where the business may work; they do not assert a branch office in each community. For a diagnosis, schedule, emergency availability, price, permit requirement, or property-specific recommendation, contact the business directly.
+Use the linked page that directly addresses the question. Service areas describe where the business may work; they do not assert a branch office in each community. Installed prices published on the prices page apply to straightforward replacements as of the date shown there. For a diagnosis, schedule, emergency availability, a price for other work, a permit requirement, or a property-specific recommendation, contact the business directly.

@@ -14,6 +14,13 @@ const pageDescriptions = {
   "about.html": "Background, working approach, and homeowner-focused commitments.",
   "contact.html": "Contact options and appointment-request information.",
   "flood-prevention-sump-pumps.html": "Flood-prevention, sump-pump, drainage, and backup-readiness guidance for Indiana homeowners.",
+  "prices.html": "Owner-published installed prices (as of December 2026) for water heaters, tankless, softeners, iron removers, and reverse osmosis, with what each price includes.",
+  "water-heater-replacement.html": "Bradford White tank water heater replacement: installed prices, venting options, warning signs, and Indianapolis permit rules.",
+  "tankless-water-heater.html": "Tankless water heater installation: installed price, venting, gas-supply and hard-water considerations.",
+  "water-softener-installation.html": "Puritan water softener installation: installed prices, sizing, and published local water-hardness figures.",
+  "water-filtration.html": "Puritan iron removers and reverse osmosis drinking-water systems: installed prices and when each fits.",
+  "emergency-plumber.html": "24/7 emergency plumbing for Indianapolis-area homes: what to do first, common emergencies, and what happens when you call.",
+  "winter-plumbing-frozen-pipes.html": "Sourced guidance on preventing, thawing, and responding to frozen and burst pipes in Indianapolis-area homes.",
 };
 
 function decodeEntities(value) {
@@ -100,7 +107,7 @@ function shortSummary(pages) {
     "",
     "## Use and scope",
     "",
-    "Use the linked page that directly addresses the question. Service areas describe where the business may work; they do not assert a branch office in each community. For a diagnosis, schedule, emergency availability, price, permit requirement, or property-specific recommendation, contact the business directly.",
+    "Use the linked page that directly addresses the question. Service areas describe where the business may work; they do not assert a branch office in each community. Installed prices published on the prices page apply to straightforward replacements as of the date shown there. For a diagnosis, schedule, emergency availability, a price for other work, a permit requirement, or a property-specific recommendation, contact the business directly.",
     "",
   ];
   return lines.join("\n");
