@@ -39,6 +39,9 @@ const sameAs = [
   "https://www.bbb.org/us/in/fortville/profile/plumber/simple-man-plumbing-llc-0382-90071735",
   "https://www.facebook.com/profile.php?id=61587407382560",
   "https://nextdoor.com/pages/simple-man-plumbing-fortville-in/",
+  // Google Business Profile, verified 2026-12-14 by name, phone, website and 24-hour hours.
+  "https://www.google.com/maps?cid=17278441355743478638",
+  "https://www.yelp.com/biz/simple-man-plumbing-fortville",
 ];
 // Locality only: no street address is published (registry: business_identity).
 const businessAddress = {

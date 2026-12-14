@@ -325,7 +325,7 @@ test("keeps every coverage-map pin visually distinct", async () => {
   const pins = [...areas.matchAll(/<g class="map-pin" data-city="([^"]+)"><circle cx="([\d.]+)" cy="([\d.]+)" r="(?:10|6)" class="pin-anchor"/g)]
     .map((match) => ({ city: match[1], x: Number(match[2]), y: Number(match[3]) }));
 
-  assert.equal(pins.length, 11, "the coverage map must plot each service area once");
+  assert.equal(pins.length, 12, "the coverage map must plot each service area once");
   assert.equal(new Set(pins.map((pin) => `${pin.x},${pin.y}`)).size, pins.length, "map pin coordinates must not be duplicated");
   for (const [index, pin] of pins.entries()) {
     for (const other of pins.slice(index + 1)) {
@@ -594,7 +594,7 @@ test("organization schema carries locality, profiles, and the full service-area 
   const organization = graphNodes(html).find((node) => includesType(node, "Organization"));
   assert.equal(organization.address?.addressLocality, "Fortville");
   assert.equal(organization.address?.streetAddress, undefined, "no street address is published");
-  for (const profile of ["bbb.org", "facebook.com", "nextdoor.com"]) {
+  for (const profile of ["bbb.org", "facebook.com", "nextdoor.com", "google.com/maps?cid=17278441355743478638", "yelp.com"]) {
     assert.ok(organization.sameAs?.some((url) => url.includes(profile)), `sameAs must include ${profile}`);
   }
   for (const file of (await readdir(publicDirectory)).filter((name) => name.endsWith(".html"))) {
@@ -645,5 +645,28 @@ test("no stale or overstated local claims remain", async () => {
     assert.doesNotMatch(text, /Open the spec/i, `${file}: link text must describe its destination`);
     assert.doesNotMatch(text, /fastest-growing/i, `${file}: unsourced superlative`);
     assert.doesNotMatch(text, /Same-day(?! when available)/, `${file}: same-day is offered when available, not promised`);
+  }
+});
+
+test("published Google reviews are verbatim, sourced, and never marked up as self-serving schema", async () => {
+  const facts = JSON.parse(await readFile(path.join(publicDirectory, "..", "data", "site-facts.json"), "utf8"));
+  const profile = facts.google_business_profile;
+  assert.ok(profile?.url, "the registry must record the verified Google Business Profile");
+  const normalize = (value) => value.replace(/&hellip;|…/g, "").replace(/&rsquo;|’/g, "'").replace(/&ldquo;|&rdquo;|[“”"]/g, "").replace(/\s+/g, " ").trim();
+  const sources = profile.reviews_quoted.map((review) => normalize(review.text));
+  for (const file of ["index.html", "about.html"]) {
+    const html = await readFile(path.join(publicDirectory, file), "utf8");
+    const quotes = [...html.matchAll(/<figure class="air-review">[\s\S]*?<blockquote>([\s\S]*?)<\/blockquote>/g)].map((match) => normalize(match[1]));
+    assert.ok(quotes.length >= 3, `${file} must show Google reviews`);
+    for (const quote of quotes) {
+      for (const sentence of quote.split(/(?<=[.!?])\s+/).filter(Boolean)) {
+        assert.ok(sources.some((source) => source.includes(sentence)), `${file}: "${sentence}" must come verbatim from a recorded Google review`);
+      }
+    }
+    assert.match(html, new RegExp(profile.url.replace(/[.?]/g, "\\$&")), `${file} must link the Google Business Profile`);
+    assert.match(html, /as of December 14, 2026/, `${file} must date the rating`);
+    for (const node of graphNodes(html)) {
+      assert.ok(!includesType(node, "AggregateRating") && !includesType(node, "Review") && !node.aggregateRating && !node.review, `${file} must not mark up its own reviews`);
+    }
   }
 });
