@@ -587,7 +587,9 @@
       }
     ],
     "schema_policy": "Reviews and rating are shown as visible, dated, linked text only. No AggregateRating or Review markup: Google treats a business marking up reviews of itself as self-serving and ineligible.",
-    "refresh_note": "Rating and count are dated; re-check the profile before changing the 'as of' date."
+    "refresh_note": "Rating and count are dated; re-check the profile before changing the 'as of' date.",
+    "search_url": "https://www.google.com/search?kgmid=/g/11xrgnzh5t",
+    "owner_link_check": "2026-12-14: the Google Search link the user supplied for the business page decodes to knowledge-graph ID /g/11xrgnzh5t, the same entity as the Maps cid link."
   },
   "other_listings_2026_12_14": {
     "yelp": {

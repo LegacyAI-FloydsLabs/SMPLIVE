@@ -41,6 +41,7 @@ const sameAs = [
   "https://nextdoor.com/pages/simple-man-plumbing-fortville-in/",
   // Google Business Profile, verified 2026-12-14 by name, phone, website and 24-hour hours.
   "https://www.google.com/maps?cid=17278441355743478638",
+  "https://www.google.com/search?kgmid=/g/11xrgnzh5t",
   "https://www.yelp.com/biz/simple-man-plumbing-fortville",
 ];
 // Locality only: no street address is published (registry: business_identity).
