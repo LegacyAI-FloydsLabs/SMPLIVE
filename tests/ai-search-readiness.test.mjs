@@ -435,7 +435,7 @@ test("keeps the flood guide and recovery path machine-readable", async () => {
     assert.match(visibleText(floodHtml), new RegExp(phrase, "i"), `the flood guide must visibly cover ${phrase}`);
   }
 
-  assert.match(visibleText(servicesHtml), /Last updated:\s*December 11, 2026/i);
+  assert.match(visibleText(servicesHtml), /Last updated:\s*[A-Z][a-z]+ \d{1,2}, \d{4}/, "services must show a visible last-updated date");
   assert.ok(!graphNodes(servicesHtml).some((node) => includesType(node, "OfferCatalog")), "services must not expose unapproved price offers in search markup");
 
   assert.match(notFoundHtml, /<meta name="robots" content="noindex, follow">/i);
@@ -779,4 +779,23 @@ test("partner companies are presented as approved, linked partners without their
   for (const pattern of [/drains or inspect sewer lines/, /water damage after a leak/]) {
     assert.ok(faq.mainEntity.some((question) => pattern.test(question.name)), `the partner FAQ ${pattern} must be in the FAQPage schema`);
   }
+});
+
+test("a visible 'Last updated' date matches the page's sitemap lastmod and article dateModified", async () => {
+  const sitemap = await readFile(path.join(publicDirectory, "sitemap.xml"), "utf8");
+  const lastmod = new Map([...sitemap.matchAll(/<loc>([^<]+)<\/loc>\s*<lastmod>([^<]+)<\/lastmod>/g)].map(([, loc, date]) => [loc.replace("https://simplemanplumbing.tech/", "") || "index.html", date]));
+  const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  let checked = 0;
+  for (const file of (await readdir(publicDirectory)).filter((name) => name.endsWith(".html"))) {
+    const html = await readFile(path.join(publicDirectory, file), "utf8");
+    const match = /Last updated:\s*([A-Z][a-z]+)\s+(\d{1,2}),\s+(\d{4})/.exec(visibleText(html));
+    if (!match) continue;
+    const date = `${match[3]}-${String(months.indexOf(match[1]) + 1).padStart(2, "0")}-${match[2].padStart(2, "0")}`;
+    assert.equal(date, lastmod.get(file), `${file}: visible 'Last updated' must equal its sitemap lastmod`);
+    for (const node of graphNodes(html).filter((node) => includesType(node, "BlogPosting") || includesType(node, "Article"))) {
+      assert.equal(node.dateModified, date, `${file}: article dateModified must equal the visible date`);
+    }
+    checked += 1;
+  }
+  assert.ok(checked >= 3, "expected the dated guide pages to be checked");
 });
