@@ -326,7 +326,7 @@
         ]
       }
     ],
-    "notes": "Published on public/services.html since launch and approved by Douglas Talley, who runs the website, on 2026-12-15 (the earlier 'unverified' label was out of date). Dedicated service pages may describe these services; any new price, guarantee or response-time promise still needs its own approved entry (see pricing and claims_requiring_evidence). Partner services added 2026-12-15 (see partner_companies)."
+    "notes": "Published on public/services.html since launch and approved by Douglas Talley, who runs the website, on 2026-12-15 (the earlier 'unverified' label was out of date). Dedicated service pages may describe these services; any new price, guarantee or response-time promise still needs its own approved entry (see pricing and claims_requiring_evidence). Partner services (drain cleaning, sewer camera inspection, water damage restoration) added 2026-12-15 (see partner_companies)."
   },
   "pricing": {
     "publication_status": "APPROVED—OWNER CONFIRMED",
@@ -491,7 +491,7 @@
       "Service areas: the 13 areas in service_areas (approved 2026-12-15).",
       "Owner: David (Dave) Kropczynski (Indiana PLA and BBB).",
       "Google reviews: the three verbatim quotes and the dated rating in google_business_profile, as visible linked text only (approved 2026-12-15).",
-      "Partner companies: drain cleaning through Indiana Drain Company and sewer camera inspections through Precision Sewer Inspections, per partner_companies.publishing_rules (approved 2026-12-15)."
+      "Partner companies: drain cleaning through Indiana Drain Company, sewer camera inspections through Precision Sewer Inspections, and water damage restoration through Restore & Renew Professionals, per partner_companies.publishing_rules (approved 2026-12-15)."
     ],
     "rule": "Do not add a street address, ZIP, geographic coordinates, review or rating markup, new pricing figures, visit-window or arrival-time promises, or any other new operational promise unless it has an approved entry in this registry (owner, site manager or authoritative source)."
   },
@@ -629,8 +629,8 @@
   },
   "partner_companies": {
     "publication_status": "APPROVED—SITE MANAGER",
-    "approved": "2026-12-15, directive from Douglas Talley: Dave subcontracts drain cleaning to Indiana Drain Company and lists Precision Sewer Inspections as his partner for inspection work.",
-    "relationship": "IDC and PSI are affiliated companies co-owned by Douglas Talley and Ryan. Simple Man Plumbing is a separate business; it is not co-owned with them. The partnership is not exclusive: IDC and PSI also use other licensed plumbers (Cook and Perry) when a job needs one. Site copy calls them 'partner companies' and must not imply shared ownership with Simple Man Plumbing or exclusivity.",
+    "approved": "2026-12-15, directive from Douglas Talley: Dave subcontracts drain cleaning to Indiana Drain Company and lists Precision Sewer Inspections as his partner for inspection work. Restore & Renew Professionals added the same day: the restoration specialist Dave uses (directive from Douglas Talley; listing Simple Man Plumbing on R&R's site in return is planned for the R&R site updates).",
+    "relationship": "IDC and PSI are affiliated companies co-owned by Douglas Talley and Ryan. Simple Man Plumbing is a separate business; it is not co-owned with them. The partnership is not exclusive: IDC and PSI also use other licensed plumbers (Cook and Perry) when a job needs one. Site copy calls them 'partner companies' and must not imply shared ownership with Simple Man Plumbing or exclusivity. Restore & Renew Professionals is an independent restoration company that Simple Man Plumbing works with; no shared ownership was stated, so none is implied.",
     "indiana_drain_company": {
       "url": "https://www.indianadraincompany.com/",
       "services": "Drain clearing and cleaning, hydro jetting, main sewer cleaning, maintenance, excavation, trenchless lining and qualifying sewer repairs; residential and commercial.",
@@ -645,10 +645,19 @@
       "how_customers_reach_it": "Book directly with PSI (online booking).",
       "source": "precisionsewerinspections.com, read 2026-12-15"
     },
-    "publishing_rules": "Do not publish IDC or PSI prices on this site (they set and change them); link to their sites instead. Do not add partner services to Simple Man Plumbing's structured data as its own offers. Partner phone numbers are not published here, so customers have one number for Simple Man Plumbing.",
+    "restore_and_renew_professionals": {
+      "name": "Restore & Renew Professionals (R&R Professionals)",
+      "url": "https://randrpros.com/",
+      "services": "Water damage cleanup and structural drying, fire and smoke damage, mold remediation, storm damage, reconstruction; insurance-claim help; free estimates and inspections. IICRC trained and certified (WRT, mold, fire, structural drying). Based in Noblesville; serves the Indianapolis metro; 24/7 emergency response.",
+      "phone": "(317) 757-9170",
+      "how_customers_reach_it": "Dave brings R&R in when a leak has caused water damage; customers can also contact R&R directly through its website.",
+      "source": "randrpros.com home page, read 2026-12-15"
+    },
+    "publishing_rules": "Do not publish partner prices on this site (the partners set and change them); link to their sites instead. Do not add partner services to Simple Man Plumbing's structured data as its own offers. Partner phone numbers are not published here, so customers have one number for Simple Man Plumbing. Do not republish partner reviews or ratings.",
     "where_published": [
       "public/services.html#partners (section, list items, services-table rows)",
-      "public/index.html FAQ 'Do you clean drains or inspect sewer lines?' (mirrored into FAQPage schema)",
+      "public/index.html FAQs 'Do you clean drains or inspect sewer lines?' and 'Who handles water damage after a leak?' (mirrored into FAQPage schema)",
+      "public/emergency-plumber.html step 'Move valuables and take photos' and public/winter-plumbing-frozen-pipes.html 'If a Pipe Bursts' (link to services.html#partners)",
       "scripts/generate-ai-discovery.mjs services description"
     ]
   }

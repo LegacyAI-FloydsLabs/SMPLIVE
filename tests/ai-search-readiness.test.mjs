@@ -761,20 +761,22 @@ test("partner companies are presented as approved, linked partners without their
   assert.ok(partners.publication_status.startsWith("APPROVED"), "partner companies need an approved registry entry");
   const services = await readFile(path.join(publicDirectory, "services.html"), "utf8");
   const section = /<section[^>]*id="partners"[\s\S]*?<\/section>/.exec(services)?.[0] ?? "";
-  for (const partner of [partners.indiana_drain_company, partners.precision_sewer_inspections]) {
+  for (const partner of [partners.indiana_drain_company, partners.precision_sewer_inspections, partners.restore_and_renew_professionals]) {
     assert.ok(section.includes(`href="${partner.url}"`), `services.html#partners must link ${partner.url}`);
   }
   assert.doesNotMatch(section, /\$\d/, "partner prices are set by the partners and are not published here");
   const pages = (await readdir(publicDirectory)).filter((name) => name.endsWith(".html"));
   for (const file of pages) {
     const html = await readFile(path.join(publicDirectory, file), "utf8");
-    assert.doesNotMatch(visibleText(html), /620-3858/, `${file}: partner phone numbers are not published on this site`);
+    assert.doesNotMatch(visibleText(html), /620-3858|757-9170/, `${file}: partner phone numbers are not published on this site`);
     assert.doesNotMatch(visibleText(html), /sister compan|co-owned|same owners/i, `${file}: Simple Man Plumbing is not co-owned with its partners`);
     for (const node of graphNodes(html)) {
-      assert.ok(!JSON.stringify(node.makesOffer ?? node.hasOfferCatalog ?? "").includes("Drain"), `${file}: partner services are not Simple Man Plumbing's own schema offers`);
+      assert.doesNotMatch(JSON.stringify(node.makesOffer ?? node.hasOfferCatalog ?? ""), /Drain|Restoration|Water damage/i, `${file}: partner services are not Simple Man Plumbing's own schema offers`);
     }
   }
   const home = await readFile(path.join(publicDirectory, "index.html"), "utf8");
   const faq = graphNodes(home).find((node) => includesType(node, "FAQPage"));
-  assert.ok(faq.mainEntity.some((question) => /drains or inspect sewer lines/.test(question.name)), "the partner FAQ must be in the FAQPage schema");
+  for (const pattern of [/drains or inspect sewer lines/, /water damage after a leak/]) {
+    assert.ok(faq.mainEntity.some((question) => pattern.test(question.name)), `the partner FAQ ${pattern} must be in the FAQPage schema`);
+  }
 });

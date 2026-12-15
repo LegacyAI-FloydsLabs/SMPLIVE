@@ -393,7 +393,6 @@ html[data-theme="light"] .storm-help__grid section { background: rgba(255,253,24
 
 /* ---------- Areas page additions ---------- */
 .areas-air-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
-.areas-air-grid.pair { grid-template-columns: 1fr 1fr; }
 .areas-air-card {
   border-radius: 20px; padding: 28px; border: 1px solid var(--line);
   background: linear-gradient(160deg, rgba(255,255,255,.04), rgba(255,255,255,.01));
@@ -748,7 +747,7 @@ html[data-theme="light"] .price-sheet { background: rgba(255,253,248,.5); }
 
 @media (max-width: 600px) {
   .owner-intro { grid-template-columns: 1fr; gap: 28px; }
-  .feature-grid, .areas-air-grid, .areas-air-grid.pair, .promise-rail, .cov-stats, .flow { grid-template-columns: 1fr; }
+  .feature-grid, .areas-air-grid, .promise-rail, .cov-stats, .flow { grid-template-columns: 1fr; }
   .promise-rail .item, .cov-stats div { border-right: 0 !important; }
   .promise-rail .item { border-bottom: 1px solid var(--line) !important; }
   .promise-rail .item:last-child { border-bottom: 0 !important; }
