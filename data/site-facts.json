@@ -317,9 +317,16 @@
           "pressure regulators and expansion",
           "fixture replacement"
         ]
+      },
+      {
+        "name": "Partner services",
+        "observed_offerings": [
+          "drain cleaning and hydro jetting through Indiana Drain Company (Dave subcontracts drain work to IDC)",
+          "sewer camera inspections through Precision Sewer Inspections (customers book PSI directly)"
+        ]
       }
     ],
-    "notes": "Published on public/services.html since launch and approved by Douglas Talley, who runs the website, on 2026-12-15 (the earlier 'unverified' label was out of date). Dedicated service pages may describe these services; any new price, guarantee or response-time promise still needs its own approved entry (see pricing and claims_requiring_evidence)."
+    "notes": "Published on public/services.html since launch and approved by Douglas Talley, who runs the website, on 2026-12-15 (the earlier 'unverified' label was out of date). Dedicated service pages may describe these services; any new price, guarantee or response-time promise still needs its own approved entry (see pricing and claims_requiring_evidence). Partner services added 2026-12-15 (see partner_companies)."
   },
   "pricing": {
     "publication_status": "APPROVED—OWNER CONFIRMED",
@@ -483,7 +490,8 @@
       "Services on public/services.html: residential plumbing (new construction rough-in, whole-home repipes, kitchen and bath remodels and additions, gas and appliance lines, permitting and inspections), everyday repairs (leaks and drips, toilets and garbage disposals, sump pumps and backup systems, sewer line repair), and home system upgrades (tank and tankless water heaters, water softeners and filtration, pressure regulators and expansion, fixture replacement). Approved by Douglas Talley 2026-12-15.",
       "Service areas: the 13 areas in service_areas (approved 2026-12-15).",
       "Owner: David (Dave) Kropczynski (Indiana PLA and BBB).",
-      "Google reviews: the three verbatim quotes and the dated rating in google_business_profile, as visible linked text only (approved 2026-12-15)."
+      "Google reviews: the three verbatim quotes and the dated rating in google_business_profile, as visible linked text only (approved 2026-12-15).",
+      "Partner companies: drain cleaning through Indiana Drain Company and sewer camera inspections through Precision Sewer Inspections, per partner_companies.publishing_rules (approved 2026-12-15)."
     ],
     "rule": "Do not add a street address, ZIP, geographic coordinates, review or rating markup, new pricing figures, visit-window or arrival-time promises, or any other new operational promise unless it has an approved entry in this registry (owner, site manager or authoritative source)."
   },
@@ -618,5 +626,30 @@
     },
     "yahoo_local_and_mapquest": "Show the old .net site and a street address; aggregators, not linked. Their reviews mention '19 years of experience', which conflicts with the confirmed 'over eight years' and is not used.",
     "simplemanplumbing_net": "308-redirects to simplemanplumbing.tech (checked 2026-12-14), so outdated listings that point to .net still land on the site."
+  },
+  "partner_companies": {
+    "publication_status": "APPROVED—SITE MANAGER",
+    "approved": "2026-12-15, directive from Douglas Talley: Dave subcontracts drain cleaning to Indiana Drain Company and lists Precision Sewer Inspections as his partner for inspection work.",
+    "relationship": "IDC and PSI are affiliated companies co-owned by Douglas Talley and Ryan. Simple Man Plumbing is a separate business; it is not co-owned with them. The partnership is not exclusive: IDC and PSI also use other licensed plumbers (Cook and Perry) when a job needs one. Site copy calls them 'partner companies' and must not imply shared ownership with Simple Man Plumbing or exclusivity.",
+    "indiana_drain_company": {
+      "url": "https://www.indianadraincompany.com/",
+      "services": "Drain clearing and cleaning, hydro jetting, main sewer cleaning, maintenance, excavation, trenchless lining and qualifying sewer repairs; residential and commercial.",
+      "phone": "(317) 620-3858",
+      "how_customers_reach_it": "Through Simple Man Plumbing (call Dave; he sends IDC) or directly.",
+      "source": "indianadraincompany.com, read 2026-12-15"
+    },
+    "precision_sewer_inspections": {
+      "url": "https://precisionsewerinspections.com/",
+      "services": "Sewer camera inspections (HD video, written report within one business day), recurring-blockage investigation, locating, free video second opinion. InterNACHI member.",
+      "phone": "(317) 620-3858",
+      "how_customers_reach_it": "Book directly with PSI (online booking).",
+      "source": "precisionsewerinspections.com, read 2026-12-15"
+    },
+    "publishing_rules": "Do not publish IDC or PSI prices on this site (they set and change them); link to their sites instead. Do not add partner services to Simple Man Plumbing's structured data as its own offers. Partner phone numbers are not published here, so customers have one number for Simple Man Plumbing.",
+    "where_published": [
+      "public/services.html#partners (section, list items, services-table rows)",
+      "public/index.html FAQ 'Do you clean drains or inspect sewer lines?' (mirrored into FAQPage schema)",
+      "scripts/generate-ai-discovery.mjs services description"
+    ]
   }
 }

@@ -52,6 +52,7 @@ The November 13, 2026 DNS and email checks are kept in `data/site-facts.json` un
 | Prices | Installed prices labelled "Prices as of December 2026" (`public/prices.html`) | **APPROVED—OWNER CONFIRMED** | Owner email 2026-11-16 |
 | Service areas | 13 areas: Indianapolis, Carmel, Fishers, Westfield, Noblesville, Zionsville, Pendleton, Greenwood, Broad Ripple, Castleton, Keystone at the Crossing, Fortville, McCordsville | **APPROVED—SITE MANAGER** | 8 owner-supplied 2026-09-16; Fortville and McCordsville 2026-12-11; all 13 approved 2026-12-15 |
 | Services | Residential plumbing, everyday repairs, home system upgrades (`public/services.html`) | **APPROVED—SITE MANAGER** | Approved 2026-12-15 |
+| Partner companies | Drain cleaning through Indiana Drain Company (Dave subcontracts drain work); sewer camera inspections through Precision Sewer Inspections (booked directly). Not co-owned with Simple Man Plumbing; non-exclusive. No partner prices or phone numbers on this site. | **APPROVED—SITE MANAGER** | Directive 2026-12-15; partner websites read 2026-12-15 |
 | Google reviews | Three verbatim quotes and the dated rating on Home and About; no review markup | **APPROVED—SITE MANAGER** | Google Business Profile verified 2026-12-14; approved 2026-12-15 |
 | Flood-prevention guidance | Indiana DHS, FEMA, Citizens Energy links | **APPROVED—AUTHORITATIVE SOURCE** | Checked 2026-08-17; guidance only, no affiliation or emergency claim |
 
