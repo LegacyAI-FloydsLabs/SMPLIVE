@@ -86,7 +86,9 @@
       try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
       applyTheme(next);
     });
-    document.body.appendChild(themeToggle);
+    // In the header row when there is one, so it never covers the phone number or page content.
+    var headerRow = document.querySelector('.air-nav .wrap');
+    (headerRow || document.body).appendChild(themeToggle);
     applyTheme(doc.getAttribute('data-theme') || systemTheme());
 
     var sw = document.createElement('div');

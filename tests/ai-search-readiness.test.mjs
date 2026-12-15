@@ -799,3 +799,21 @@ test("a visible 'Last updated' date matches the page's sitemap lastmod and artic
   }
   assert.ok(checked >= 3, "expected the dated guide pages to be checked");
 });
+
+test("every map pin opens an area page, and the header carries no partial town list", async () => {
+  const areas = await readFile(path.join(publicDirectory, "areas.html"), "utf8");
+  const files = new Set(await readdir(publicDirectory));
+  const pins = [...areas.matchAll(/<a class="pin-link" href="([^"]+)" aria-label="[^"]+"><g class="map-pin" data-city="([^"]+)">/g)];
+  const allPins = [...areas.matchAll(/<g class="map-pin" data-city="([^"]+)">/g)];
+  assert.equal(pins.length, allPins.length, "every map pin must be wrapped in a link");
+  for (const [, href, city] of pins) {
+    assert.ok(files.has(href), `${city} pin links to missing page ${href}`);
+    assert.match(href, /^plumber-[a-z-]+\.html$/, `${city} pin must open an area page`);
+  }
+  for (const file of [...files].filter((name) => name.endsWith(".html"))) {
+    const html = await readFile(path.join(publicDirectory, file), "utf8");
+    assert.doesNotMatch(html, /class="air-top"/, `${file}: the header town list was retired; the Areas page lists every area`);
+  }
+  const script = await readFile(path.join(publicDirectory, "tvds.js"), "utf8");
+  assert.match(script, /querySelector\('\.air-nav \.wrap'\)/, "the theme toggle belongs in the header row, not floating over content");
+});
