@@ -13,10 +13,8 @@
     catch (e) { return null; }
   }
 
-  function systemTheme() {
-    try { return matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; }
-    catch (e) { return 'dark'; }
-  }
+  // Dark is the house look on every device; a visitor's own Light/Dark choice still wins.
+  function defaultTheme() { return 'dark'; }
 
   function applyTheme(theme) {
     doc.setAttribute('data-theme', theme);
@@ -67,7 +65,7 @@
 
   // initial: URL param (per-load QA/preview) > stored override > capability
   apply(fromUrl() || stored() || classify());
-  applyTheme(savedTheme() || systemTheme());
+  applyTheme(savedTheme() || defaultTheme());
 
   // resize / orientation: debounce 250ms + only swap on class change; overrides stick
   var t;
@@ -89,7 +87,7 @@
     // In the header row when there is one, so it never covers the phone number or page content.
     var headerRow = document.querySelector('.air-nav .wrap');
     (headerRow || document.body).appendChild(themeToggle);
-    applyTheme(doc.getAttribute('data-theme') || systemTheme());
+    applyTheme(doc.getAttribute('data-theme') || defaultTheme());
 
     var sw = document.createElement('div');
     sw.className = 'tvds-switch';
