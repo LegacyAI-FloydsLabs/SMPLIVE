@@ -61,8 +61,22 @@
       "url": "https://www.bbb.org/us/in/fortville/profile/plumber/simple-man-plumbing-llc-0382-90071735",
       "checked_on": "2026-09-16",
       "facts": "Simple Man Plumbing LLC, Fortville IN, phone (765) 860-8667, owner Dave Kropczynski, website listed as simplemanplumbing.net (out of date since the 2026-11-04 move to .tech).",
-      "use": "Third-party corroboration of name, phone and owner; used as sameAs and a footer link. No rating or review claims.",
-      "recheck_2026_11_13": "Blocked: HTTP 403 to automated requests."
+      "use": "Third-party corroboration of name, phone, owner and licenses; used as sameAs and a footer link. No rating or review claims.",
+      "recheck_2026_11_13": "Blocked: HTTP 403 to automated requests.",
+      "update_requested_2026_12_15": {
+        "status": "SUBMITTED—PENDING BBB REVIEW. Submitted by Douglas Talley from Dave's BBB business account; BBB takes a few days to publish accepted changes, so the public profile keeps its old details until then.",
+        "changes": [
+          "Primary URL: http://simplemanplumbing.tech/ -> https://simplemanplumbing.tech",
+          "Additional public email (the owner's personal Gmail) removed",
+          "Primary, Request-a-Quote and Sales email preferences all set to service@simplemanplumbing.tech",
+          "Categories: kept the nine existing (including Drain Cleaning, subcontracted to Indiana Drain Company); added Water Conditioning Contractors and Water Treatment Equipment",
+          "Business description replaced with the licensed, owner-led, 24/7, Fortville-based text (24/7, eight years, services list)",
+          "Licensing added: Indiana Plumbing Contractor PC12300114 (David Kropczynski) and Indiana Plumbing Corporation CO52600043, both active through 12/31/2027"
+        ],
+        "account_details_seen": "Business account name 'Simple Man Plumbing LLC'; hours already 24 hours; the street address on the account is internal only and is not published on this site.",
+        "not_in_this_request": "Service area (add Pendleton and Greenwood, remove 'All of IN') and the Products & Services text. The submitted description still ends with the sentence pointing to the price page, which BBB may remove as promotional.",
+        "source": "BBB update confirmation pasted by Douglas Talley in the Claude Code session, 2026-12-15"
+      }
     },
     "winter_and_water_quality_2026_12_11": {
       "checked_on": "2026-12-11",
