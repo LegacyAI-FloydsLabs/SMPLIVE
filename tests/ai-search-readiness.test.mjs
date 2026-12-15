@@ -817,3 +817,10 @@ test("every map pin opens an area page, and the header carries no partial town l
   const script = await readFile(path.join(publicDirectory, "tvds.js"), "utf8");
   assert.match(script, /querySelector\('\.air-nav \.wrap'\)/, "the theme toggle belongs in the header row, not floating over content");
 });
+
+test("the site opens in dark mode unless the visitor chose light", async () => {
+  const script = await readFile(path.join(publicDirectory, "tvds.js"), "utf8");
+  assert.doesNotMatch(script, /prefers-color-scheme/, "the theme must not follow the device setting");
+  assert.match(script, /applyTheme\(savedTheme\(\) \|\| defaultTheme\(\)\)/, "a saved choice wins, otherwise the default applies");
+  assert.match(script, /function defaultTheme\(\) \{ return 'dark'; \}/, "the default theme is dark");
+});
