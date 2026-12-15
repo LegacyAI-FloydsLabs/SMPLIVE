@@ -325,7 +325,10 @@ test("keeps every coverage-map pin visually distinct", async () => {
   const pins = [...areas.matchAll(/<g class="map-pin" data-city="([^"]+)"><circle cx="([\d.]+)" cy="([\d.]+)" r="(?:10|6)" class="pin-anchor"/g)]
     .map((match) => ({ city: match[1], x: Number(match[2]), y: Number(match[3]) }));
 
-  assert.equal(pins.length, 12, "the coverage map must plot each service area once");
+  const organization = graphNodes(await readFile(path.join(publicDirectory, "index.html"), "utf8")).find((node) => includesType(node, "Organization"));
+  assert.deepEqual(pins.map((pin) => pin.city).sort(), organization.areaServed.map((area) => area.name).sort(), "the coverage map must plot every service area exactly once");
+  const statCount = /<div class="n">(\d+)<\/div><div class="l">Cities &amp; neighborhoods served/.exec(areas)?.[1];
+  assert.equal(Number(statCount), pins.length, "the served-areas stat must match the pins on the map");
   assert.equal(new Set(pins.map((pin) => `${pin.x},${pin.y}`)).size, pins.length, "map pin coordinates must not be duplicated");
   for (const [index, pin] of pins.entries()) {
     for (const other of pins.slice(index + 1)) {
@@ -594,8 +597,12 @@ test("organization schema carries locality, profiles, and the full service-area 
   const organization = graphNodes(html).find((node) => includesType(node, "Organization"));
   assert.equal(organization.address?.addressLocality, "Fortville");
   assert.equal(organization.address?.streetAddress, undefined, "no street address is published");
-  for (const profile of ["bbb.org", "facebook.com", "nextdoor.com", "google.com/maps?cid=17278441355743478638", "yelp.com"]) {
+  for (const profile of ["bbb.org", "facebook.com", "nextdoor.com", "google.com/maps?cid=17278441355743478638"]) {
     assert.ok(organization.sameAs?.some((url) => url.includes(profile)), `sameAs must include ${profile}`);
+  }
+  for (const url of organization.sameAs) {
+    assert.doesNotMatch(url, /google\.com\/search|[?&]q=/, `sameAs must list profile pages, not search results: ${url}`);
+    assert.doesNotMatch(url, /yelp\.com/, "the Yelp listing is unconfirmed (registry: other_listings_2026_12_14) and stays out of sameAs");
   }
   for (const file of (await readdir(publicDirectory)).filter((name) => name.endsWith(".html"))) {
     for (const node of graphNodes(await readFile(path.join(publicDirectory, file), "utf8"))) {
@@ -652,21 +659,64 @@ test("published Google reviews are verbatim, sourced, and never marked up as sel
   const facts = JSON.parse(await readFile(path.join(publicDirectory, "..", "data", "site-facts.json"), "utf8"));
   const profile = facts.google_business_profile;
   assert.ok(profile?.url, "the registry must record the verified Google Business Profile");
-  const normalize = (value) => value.replace(/&hellip;|…/g, "").replace(/&rsquo;|’/g, "'").replace(/&ldquo;|&rdquo;|[“”"]/g, "").replace(/\s+/g, " ").trim();
+  const normalize = (value) => value.replace(/&rsquo;|’/g, "'").replace(/&ldquo;|&rdquo;|[“”"]/g, "").replace(/&hellip;/g, "…").replace(/\s+/g, " ").trim();
   const sources = profile.reviews_quoted.map((review) => normalize(review.text));
   for (const file of ["index.html", "about.html"]) {
     const html = await readFile(path.join(publicDirectory, file), "utf8");
     const quotes = [...html.matchAll(/<figure class="air-review">[\s\S]*?<blockquote>([\s\S]*?)<\/blockquote>/g)].map((match) => normalize(match[1]));
     assert.ok(quotes.length >= 3, `${file} must show Google reviews`);
     for (const quote of quotes) {
-      for (const sentence of quote.split(/(?<=[.!?])\s+/).filter(Boolean)) {
-        assert.ok(sources.some((source) => source.includes(sentence)), `${file}: "${sentence}" must come verbatim from a recorded Google review`);
+      // Every run of text between ellipses must be an unbroken, in-order piece of one
+      // recorded review, and any text left out (start, middle or end) must be marked "…".
+      const pieces = quote.split("…").map((piece) => piece.trim());
+      const source = sources.find((text) => {
+        let from = 0;
+        for (const piece of pieces.filter(Boolean)) {
+          const at = text.indexOf(piece, from);
+          if (at < 0) return false;
+          from = at + piece.length;
+        }
+        return true;
+      });
+      assert.ok(source, `${file}: "${quote}" must come verbatim from one recorded Google review`);
+      const kept = pieces.filter(Boolean);
+      if (!source.startsWith(kept[0])) assert.ok(quote.startsWith("…"), `${file}: "${quote}" drops the start of the review without an ellipsis`);
+      if (!source.endsWith(kept.at(-1))) assert.ok(quote.endsWith("…"), `${file}: "${quote}" drops the end of the review without an ellipsis`);
+      for (let index = 0; index < kept.length - 1; index += 1) {
+        const joined = `${kept[index]} ${kept[index + 1]}`;
+        assert.ok(!source.includes(joined) || quote.includes("…"), `${file}: "${quote}" has an ellipsis where nothing was left out`);
       }
     }
     assert.match(html, new RegExp(profile.url.replace(/[.?]/g, "\\$&")), `${file} must link the Google Business Profile`);
-    assert.match(html, /as of December 14, 2026/, `${file} must date the rating`);
     for (const node of graphNodes(html)) {
       assert.ok(!includesType(node, "AggregateRating") && !includesType(node, "Review") && !node.aggregateRating && !node.review, `${file} must not mark up its own reviews`);
     }
   }
+});
+
+test("the Google rating shown on the site comes from the registry and is dated", async () => {
+  const facts = JSON.parse(await readFile(path.join(publicDirectory, "..", "data", "site-facts.json"), "utf8"));
+  const rating = facts.google_business_profile.rating;
+  assert.ok(rating.stars >= 1 && rating.stars <= 5 && Number.isInteger(rating.review_count) && /^\d{4}-\d{2}-\d{2}$/.test(rating.as_of), "registry rating must be complete");
+  const expected = {
+    rating: rating.stars.toFixed(1),
+    count: String(rating.review_count),
+    "as-of": new Date(`${rating.as_of}T12:00:00Z`).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" }),
+  };
+  const pagesWithRating = [];
+  for (const file of (await readdir(publicDirectory)).filter((name) => name.endsWith(".html"))) {
+    const html = await readFile(path.join(publicDirectory, file), "utf8");
+    const fields = [...html.matchAll(/<span\b[^>]*\bdata-gbp="([a-z-]+)"[^>]*>([^<]*)<\/span>/g)];
+    for (const [, key, value] of fields) {
+      if (key in expected) assert.equal(value, expected[key], `${file}: data-gbp="${key}" must match the registry`);
+    }
+    // Strip the synced spans; no rating, review count or "as of" date may remain hard-coded.
+    const rest = visibleText(html.replace(/<span\b[^>]*\bdata-gbp="[a-z-]+"[^>]*>[^<]*<\/span>/g, " "));
+    assert.doesNotMatch(rest, /\b\d\.\d (?:on Google|stars? from)|\b\d+ (?:Google )?reviews\b/i, `${file}: rating or review count is hard-coded instead of synced from the registry`);
+    if (fields.length) {
+      pagesWithRating.push(file);
+      assert.ok(fields.some(([, key]) => key === "as-of"), `${file} must date the rating it shows`);
+    }
+  }
+  assert.deepEqual(pagesWithRating.sort(), ["about.html", "index.html"]);
 });

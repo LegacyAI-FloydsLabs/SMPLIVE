@@ -475,7 +475,7 @@
     ],
     "rule": "Do not add a physical address, geographic coordinates, insurance or bonding claim, review markup, pricing figures, visit-window or arrival-time promises, or any other new operational promise without direct owner confirmation or an authoritative source."
   },
-  "last_reviewed": "2026-12-14",
+  "last_reviewed": "2026-12-15",
   "owner_copy_update_2026_11_13": {
     "published_email": "service@simplemanplumbing.tech",
     "decision": "Published contact address changes from sales@simplemanplumbing.net to service@simplemanplumbing.tech. An interim change to sales@simplemanplumbing.tech the same day was superseded.",
@@ -565,36 +565,44 @@
     "place_feature_id": "0xa55b0aed0cf8d27:0xefc95ade3182436e",
     "knowledge_graph_id": "/g/11xrgnzh5t",
     "match_evidence": "Google Maps listing 'Simple Man Plumbing', category Plumber, phone +1 765-860-8667, website simplemanplumbing.tech, hours 'Open 24 hours', owner posts (sump battery backup post dated ~2026-12-13). Service-area listing: the map pin sits at central Indianapolis; no street address is shown.",
-    "rating_as_of_2026_12_14": {
+    "rating": {
       "stars": 5,
-      "review_count": 45
+      "review_count": 45,
+      "as_of": "2026-12-14",
+      "source": "Google Maps listing, read 2026-12-14",
+      "update_procedure": "Edit stars, review_count and as_of here, then run the build (npm test). scripts/sync-structured-content.mjs rewrites every data-gbp span on the site and llms-full.txt is regenerated from the pages. Never raise stars or review_count without reading the live profile."
     },
     "reviews_quoted": [
       {
         "reviewer": "Joseph S.",
         "posted": "about 2026-12-13",
+        "stars": 5,
         "text": "Dave and his crew did an excellent job replacing my leaking hot water tank with a new tankless hot water tank. The installation was professional done in a timely manner. I’m extremely satisfied with the work that was done."
       },
       {
         "reviewer": "Nick B.",
         "posted": "about 2026-12-07",
+        "stars": 5,
         "text": "Dave is amazing. Quick to response, very knowledgeable, thorough and fair. On top of that his prices are some of the best for the value and service. I’d highly recommend Simple Man Plumbing to anyone!"
       },
       {
         "reviewer": "Angela N.",
         "posted": "about 2026-11-30",
+        "stars": 5,
         "text": "Dave is easy to get in touch with, knowledgeable, and reasonably priced."
       }
     ],
     "schema_policy": "Reviews and rating are shown as visible, dated, linked text only. No AggregateRating or Review markup: Google treats a business marking up reviews of itself as self-serving and ineligible.",
-    "refresh_note": "Rating and count are dated; re-check the profile before changing the 'as of' date.",
+    "refresh_note": "Rating and count are dated. To refresh, follow rating.update_procedure; do not edit the numbers in the pages.",
     "search_url": "https://www.google.com/search?kgmid=/g/11xrgnzh5t",
-    "owner_link_check": "2026-12-14: the Google Search link the user supplied for the business page decodes to knowledge-graph ID /g/11xrgnzh5t, the same entity as the Maps cid link."
+    "owner_link_check": "2026-12-14: the Google Search link the user supplied for the business page decodes to knowledge-graph ID /g/11xrgnzh5t, the same entity as the Maps cid link.",
+    "site_manager_approval": "2026-12-15: the site manager (who runs the website) approved publishing these Google review quotes; owner sign-off is not required for them.",
+    "same_as_policy": "sameAs lists profile pages only. The Google Search kgmid URL is kept here as search_url for reference but is not in sameAs: it is a search results page and duplicates the Maps cid link."
   },
   "other_listings_2026_12_14": {
     "yelp": {
       "url": "https://www.yelp.com/biz/simple-man-plumbing-fortville",
-      "note": "Same phone; lists simplemanplumbing.net (redirects to .tech). Added to sameAs."
+      "note": "Same phone in search snippets; lists simplemanplumbing.net (redirects to .tech). Yelp blocks automated readers (checked 2026-12-14 and 2026-12-15), so the listing could not be confirmed directly and is NOT in sameAs. Add it once someone confirms the page in a browser."
     },
     "yahoo_local_and_mapquest": "Show the old .net site and a street address; aggregators, not linked. Their reviews mention '19 years of experience', which conflicts with the confirmed 'over eight years' and is not used.",
     "simplemanplumbing_net": "308-redirects to simplemanplumbing.tech (checked 2026-12-14), so outdated listings that point to .net still land on the site."
