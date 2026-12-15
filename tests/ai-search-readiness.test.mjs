@@ -720,3 +720,37 @@ test("the Google rating shown on the site comes from the registry and is dated",
   }
   assert.deepEqual(pagesWithRating.sort(), ["about.html", "index.html"]);
 });
+
+test("the fact registry's statuses agree with what the site publishes", async () => {
+  const facts = JSON.parse(await readFile(path.join(publicDirectory, "..", "data", "site-facts.json"), "utf8"));
+  const legend = Object.keys(facts.status_legend);
+  const statuses = [];
+  (function walk(node, where) {
+    if (!node || typeof node !== "object") return;
+    if (node.publication_status) statuses.push([where, node.publication_status]);
+    for (const [key, value] of Object.entries(node)) walk(value, `${where}.${key}`);
+  })(facts, "registry");
+  for (const [where, status] of statuses) assert.ok(legend.includes(status), `${where}: "${status}" is not in status_legend`);
+  const approved = (status) => status.startsWith("APPROVED");
+
+  const pages = Object.fromEntries(await Promise.all((await readdir(publicDirectory)).filter((name) => name.endsWith(".html"))
+    .map(async (name) => [name, await readFile(path.join(publicDirectory, name), "utf8")])));
+  const organization = graphNodes(pages["index.html"]).find((node) => includesType(node, "Organization"));
+
+  // Anything the site publishes must be approved in the registry, never left "unverified".
+  assert.ok(approved(facts.services.publication_status), "services are published on services.html, so the registry must mark them approved");
+  assert.ok(approved(facts.service_areas.publication_status), "service areas are published, so the registry must mark them approved");
+  const registryAreas = [...facts.service_areas.areas.map((area) => area.name), "Fortville", "McCordsville"].sort();
+  assert.deepEqual(registryAreas, organization.areaServed.map((area) => area.name).sort(), "registry service areas must equal the published areaServed list");
+  assert.match(pages["about.html"], /Kropczynski/);
+  assert.ok(approved(facts.business_identity.owner_or_lead.publication_status), "the owner is published on the About page, so the registry must mark him approved");
+  if (/<figure class="air-review">/.test(pages["index.html"])) {
+    assert.ok(approved(facts.claims_requiring_evidence.reviews_or_ratings.publication_status), "reviews are published, so the registry must mark them approved");
+  }
+  assert.match(visibleText(pages["contact.html"]), new RegExp(escapeForRegex(facts.contact.operating_hours.value.replace(/\.$/, "").split(",")[0])), "published hours must match the registry");
+
+  // Values the registry marks missing must not appear anywhere.
+  for (const [name, html] of Object.entries(pages)) {
+    assert.doesNotMatch(html, /"streetAddress"|"postalCode"|"geo"\s*:/, `${name}: street address, ZIP and coordinates are MISSING in the registry and must not be published`);
+  }
+});
