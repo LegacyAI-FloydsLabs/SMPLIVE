@@ -14,7 +14,7 @@
     "payment_answer": "We accept all major credit and debit cards (Visa, Mastercard, Amex, Discover), ACH transfers, and personal checks upon completion. For larger installations and staged projects, milestone payment terms can be written directly into the proposal.",
     "primary_service_areas": "Indianapolis · Carmel · Fishers · Westfield · Noblesville · Zionsville · Pendleton · Greenwood",
     "footer_links": {
-      "google": "https://www.google.com/search?q=Simple+Man+Plumbing+Indianapolis",
+      "google": "https://www.google.com/maps?cid=17278441355743478638",
       "facebook": "https://www.facebook.com/profile.php?id=61587407382560",
       "nextdoor": "https://nextdoor.com/pages/simple-man-plumbing-fortville-in/"
     },
@@ -25,7 +25,7 @@
     "decision": "The apex .tech host is the permanent canonical. SimpleManPlumbing.net was never recovered and is no longer counted on; .tech, originally an interim host, is now permanent.",
     "source": "Owner directive, 2026-11-04"
   },
-  "registry_version": "0.2.0",
+  "registry_version": "0.3.0",
   "snapshot_date": "2026-08-17",
   "scope": "Records what the public site states and the evidence behind each claim. Entries marked APPROVED cite an owner directive or a named source with its check date; others remain unverified.",
   "publication_rule": "Existing public-demo claims may be reproduced consistently in generated materials. New or strengthened factual claims require an owner confirmation or authoritative source recorded here.",
@@ -35,7 +35,8 @@
     "UNVERIFIED—DO NOT PUBLISH": "Observed in the copied site but not confirmed by the owner or an authoritative source. Keep out of new or regenerated public material.",
     "MISSING—DO NOT INVENT": "No usable value was found in the copied site. Supply an owner-confirmed or authoritative value before publishing.",
     "APPROVED—OWNER CONFIRMED": "A claim the business owner explicitly confirmed as accurate, recorded here with the date and context of that confirmation.",
-    "RETIRED—NO LONGER ON SITE": "A claim the copied site used to make that no current public page states. Kept for history; do not reintroduce without owner confirmation."
+    "RETIRED—NO LONGER ON SITE": "A claim the copied site used to make that no current public page states. Kept for history; do not reintroduce without owner confirmation.",
+    "APPROVED—SITE MANAGER": "Approved for publication by Douglas Talley, who runs the website, recorded with the date of the directive. Equivalent to owner confirmation for publishing decisions."
   },
   "authoritative_sources": {
     "indiana_plumbing_contractor": {
@@ -114,7 +115,7 @@
       "value": null,
       "publication_status": "MISSING—DO NOT INVENT",
       "sources": [],
-      "notes": "BBB (2026-09-16) lists 'Simple Man Plumbing LLC'; the Indiana PLA corporation record lists 'Simple Man Plumbing'. Confirm the registered legal name with the owner or the Indiana Secretary of State before publishing it."
+      "notes": "BBB (2026-09-16) lists 'Simple Man Plumbing LLC'; the Indiana PLA corporation record lists 'Simple Man Plumbing'. Confirm the registered legal name with the owner or the Indiana Secretary of State before publishing it. 2026-12-15: BBB still shows 'Simple Man Plumbing LLC', entity type LLC, incorporated 2025-05-18. The legal name is not published anywhere on the site, so this blocks nothing."
     },
     "display_name": {
       "value": "Simple Man Plumbing",
@@ -136,13 +137,13 @@
     },
     "owner_or_lead": {
       "value": "David (Dave) Kropczynski; described on the site as owner and lead plumber",
-      "publication_status": "UNVERIFIED—DO NOT PUBLISH",
+      "publication_status": "APPROVED—AUTHORITATIVE SOURCE",
       "sources": [
         "public/about.html:76-85",
         "Indiana PLA PC12300114 / CO52600043 (2026-09-16)",
         "BBB profile (2026-09-16)"
       ],
-      "notes": "Indiana PLA lists him as manager of corporation CO52600043; BBB lists him as owner (both checked 2026-09-16). 'Lead plumber' wording is site copy."
+      "notes": "Indiana PLA lists him as manager of corporation CO52600043 and holder of contractor license PC12300114; BBB lists him as owner (both checked 2026-09-16; BBB management line re-seen in search results 2026-12-15). Published on the About page and in Person schema. 'Lead plumber' wording is site copy."
     }
   },
   "contact": {
@@ -178,9 +179,10 @@
     "physical_address": {
       "value": null,
       "publication_status": "MISSING—DO NOT INVENT",
-      "notes": "No current public page publishes a street address, ZIP or 'Serving Indianapolis and the Northside' address string (checked 2026-11-13). BBB places the business in Fortville, IN.",
+      "notes": "Street address, ZIP and coordinates are not published (service-area business; checked 2026-12-15). The locality Fortville, IN is published in Organization schema (addressLocality) since 2026-12-11, based on the BBB profile and Douglas Talley's confirmation that Dave lives in Fortville. Aggregator listings (Yahoo Local, MapQuest) show a street address; do not copy it.",
       "sources": [
-        "grep of public/*.html for streetAddress/postalCode/addressLocality: none (2026-11-13)"
+        "grep of public/*.html for streetAddress/postalCode/geo: none (2026-12-15)",
+        "scripts/sync-structured-content.mjs businessAddress (locality only)"
       ]
     },
     "geographic_coordinates": {
@@ -203,12 +205,14 @@
     }
   },
   "service_areas": {
-    "publication_status": "UNVERIFIED—DO NOT PUBLISH",
-    "notes": "The 8 headline areas in the site header were supplied by the owner on 2026-09-16; the other 3 pages (Broad Ripple, Castleton, Keystone at the Crossing) have no stored owner confirmation.",
+    "publication_status": "APPROVED—SITE MANAGER",
+    "notes": "All 13 areas are published and approved. Sources: 8 headline areas supplied by the owner 2026-09-16; Broad Ripple, Castleton and Keystone at the Crossing are neighborhoods inside the owner-supplied Indianapolis; Fortville and McCordsville confirmed by Douglas Talley 2026-12-11 (BBB's service-area list also names Fortville and McCordsville, seen 2026-12-15). Approved as a whole by Douglas Talley 2026-12-15.",
     "sources": [
       "public/areas.html",
       "public/plumber-*.html (11 pages)",
-      "owner_copy_update_2026_09_16.primary_service_areas (8 headline areas)"
+      "owner_copy_update_2026_09_16.primary_service_areas (8 headline areas)",
+      "Directive from Douglas Talley, 2026-12-15",
+      "BBB profile service area (search result, 2026-12-15)"
     ],
     "areas": [
       {
@@ -273,15 +277,16 @@
       "county": "Hancock County",
       "fortville_basis": "Business home base: BBB profile, Yahoo Local, and Nextdoor list Simple Man Plumbing in Fortville, IN; the homepage already says \"Rooted in Fortville\".",
       "mccordsville_basis": "McCordsville is served (confirmed by Douglas Talley for the owner, 2026-12-11).",
-      "schema_note": "Fortville/McCordsville page and links are live. Organization areaServed now lists 13 areas (adds Fortville and McCordsville, Hancock County); Broad Ripple, Castleton and Keystone at the Crossing are typed Place inside Indianapolis. The coverage map still plots the original 11 pins.",
+      "schema_note": "Fortville/McCordsville page and links are live. Organization areaServed lists 13 areas; Broad Ripple, Castleton and Keystone at the Crossing are typed Place inside Indianapolis. The coverage map plots all 13 (Fortville and McCordsville pins added 2026-12-14/15; a test requires pins to equal areaServed).",
       "owner_residence": "Dave lives in Fortville (confirmed by Douglas Talley, 2026-12-11). Published as \"the plumber who answers lives up the road\"; no street address is published.",
       "seasonality": "Winter can be a busy season (confirmed by Douglas Talley, 2026-12-11). Published on the Fortville page."
     }
   },
   "services": {
-    "publication_status": "UNVERIFIED—DO NOT PUBLISH",
+    "publication_status": "APPROVED—SITE MANAGER",
     "sources": [
-      "public/services.html (sections 01–03)"
+      "public/services.html (sections 01–03)",
+      "Directive from Douglas Talley, 2026-12-15"
     ],
     "categories": [
       {
@@ -312,9 +317,16 @@
           "pressure regulators and expansion",
           "fixture replacement"
         ]
+      },
+      {
+        "name": "Partner services",
+        "observed_offerings": [
+          "drain cleaning and hydro jetting through Indiana Drain Company (Dave subcontracts drain work to IDC)",
+          "sewer camera inspections through Precision Sewer Inspections (customers book PSI directly)"
+        ]
       }
     ],
-    "notes": "The offerings listed below still match the live services page text as of 2026-11-13."
+    "notes": "Published on public/services.html since launch and approved by Douglas Talley, who runs the website, on 2026-12-15 (the earlier 'unverified' label was out of date). Dedicated service pages may describe these services; any new price, guarantee or response-time promise still needs its own approved entry (see pricing and claims_requiring_evidence). Partner services (drain cleaning, sewer camera inspection, water damage restoration) added 2026-12-15 (see partner_companies)."
   },
   "pricing": {
     "publication_status": "APPROVED—OWNER CONFIRMED",
@@ -424,7 +436,7 @@
         "public/contact.html (post-submission note under the send button)",
         "Owner explicit confirmation, 2026-09-21: “Keep the we will answer within one day guarantee”, reconfirmed “Yes, keep both”."
       ],
-      "distinct_from": "emergency_and_response_claims below, which covers 24/7 phone coverage and a 2–3 business-day visit window and remains UNVERIFIED—DO NOT PUBLISH.",
+      "distinct_from": "emergency_and_response_claims below. 'Open 24/7' is now approved separately under contact.operating_hours (2026-12-11); the 2–3 business-day visit window stays retired.",
       "delivery_note": "Form posts to FormSubmit for simplemanplumbing@gmail.com; owner test submissions on 2026-11-13 and 2026-11-14 arrived in Dave's Gmail (owner-reported)."
     },
     "licenses_bonding_and_insurance": {
@@ -441,25 +453,28 @@
     },
     "emergency_and_response_claims": {
       "publication_status": "RETIRED—NO LONGER ON SITE",
-      "observed_claim": "The phone is answered 24/7 and non-emergency visits normally receive a 2–3 business-day window.",
+      "observed_claim": "Non-emergency visits normally receive a 2–3 business-day window.",
       "sources": [
         "Historical: public/contact.html, public/index.html, public/plumber-zionsville.html as of 2026-08-17",
         "scripts/clean-go-live-claims.mjs"
       ],
-      "notes": "scripts/clean-go-live-claims.mjs replaced the 24/7 and 2–3-business-day wording with 'call to discuss availability'; no public page contains either claim (checked 2026-11-13). Kept for history."
+      "notes": "Retired by scripts/clean-go-live-claims.mjs and still off the site (checked 2026-12-15). History: this entry originally also covered 24/7 phone answering; 'Open 24 hours, 7 days a week' was approved and republished on 2026-12-11 under contact.operating_hours, so only the visit-window promise remains retired."
     },
     "reviews_or_ratings": {
-      "value": [],
-      "publication_status": "MISSING—DO NOT INVENT",
-      "notes": "No review, rating or aggregateRating markup exists on any public page (checked 2026-11-13). Do not add any without real review records.",
+      "value": [
+        "See google_business_profile: three verbatim Google review quotes and the dated rating (5.0 from 45 reviews as of 2026-12-14)."
+      ],
+      "publication_status": "APPROVED—SITE MANAGER",
+      "notes": "Published on index.html and about.html from the verified Google Business Profile; approved by Douglas Talley 2026-12-15. Visible, dated, linked text only: no AggregateRating or Review markup (Google treats self-marked-up reviews as ineligible). Tests enforce verbatim quotes with marked omissions and a registry-synced rating.",
       "sources": [
-        "grep of public/*.html for aggregateRating: none (2026-11-13)"
+        "google_business_profile (verified 2026-12-14)",
+        "tests/ai-search-readiness.test.mjs (review and rating tests)",
+        "Directive from Douglas Talley, 2026-12-15"
       ]
     }
   },
   "ready_for_generation": {
     "approved_facts": [
-      "Existing visible demo claims may be reproduced consistently during review.",
       "Indiana licenses: David Kropczynski, Plumbing Contractor PC12300114; Simple Man Plumbing, Plumbing Corporation CO52600043; both active through 2027-12-31 (Indiana PLA, checked 2026-09-16).",
       "Flood-prevention safety guidance linked to the listed Indiana, FEMA, and utility sources.",
       "Owner-confirmed one-year workmanship guarantee: if something installed or repaired fails because of how the work was done, we come back and make it right at no additional labor charge. Manufacturer warranties on parts and fixtures are separate and vary by product.",
@@ -471,11 +486,16 @@
       "Owner-confirmed installed prices (Dave, 2026-11-16), labelled \"Prices as of December 2026\", with what is included, brands, and warranties — see pricing.",
       "Open 24/7 per the Google Business Profile (2026-12-11). Do not promise a specific arrival time or visit window.",
       "Winter, water-hardness, permit, and Glentronics facts in authoritative_sources.winter_and_water_quality_2026_12_11.",
-      "Licensed, bonded, and insured (owner statement 2026-08-18; published 2026-12-11)."
+      "Licensed, bonded, and insured (owner statement 2026-08-18; published 2026-12-11).",
+      "Services on public/services.html: residential plumbing (new construction rough-in, whole-home repipes, kitchen and bath remodels and additions, gas and appliance lines, permitting and inspections), everyday repairs (leaks and drips, toilets and garbage disposals, sump pumps and backup systems, sewer line repair), and home system upgrades (tank and tankless water heaters, water softeners and filtration, pressure regulators and expansion, fixture replacement). Approved by Douglas Talley 2026-12-15.",
+      "Service areas: the 13 areas in service_areas (approved 2026-12-15).",
+      "Owner: David (Dave) Kropczynski (Indiana PLA and BBB).",
+      "Google reviews: the three verbatim quotes and the dated rating in google_business_profile, as visible linked text only (approved 2026-12-15).",
+      "Partner companies: drain cleaning through Indiana Drain Company, sewer camera inspections through Precision Sewer Inspections, and water damage restoration through Restore & Renew Professionals, per partner_companies.publishing_rules (approved 2026-12-15)."
     ],
-    "rule": "Do not add a physical address, geographic coordinates, insurance or bonding claim, review markup, pricing figures, visit-window or arrival-time promises, or any other new operational promise without direct owner confirmation or an authoritative source."
+    "rule": "Do not add a street address, ZIP, geographic coordinates, review or rating markup, new pricing figures, visit-window or arrival-time promises, or any other new operational promise unless it has an approved entry in this registry (owner, site manager or authoritative source)."
   },
-  "last_reviewed": "2026-12-11",
+  "last_reviewed": "2026-12-15",
   "owner_copy_update_2026_11_13": {
     "published_email": "service@simplemanplumbing.tech",
     "decision": "Published contact address changes from sales@simplemanplumbing.net to service@simplemanplumbing.tech. An interim change to sales@simplemanplumbing.tech the same day was superseded.",
@@ -558,5 +578,87 @@
     },
     "not_added": "No testimonials, star ratings, awards, media mentions or response-time promises were added: none are verifiable from owner-confirmed or public sources as of 2026-12-11.",
     "outdated_third_party_listings": "Nextdoor page still shows simplemanplumbing.net, a personal email address, old weekday/weekend hours and a street address (checked 2026-12-11); owner should update it."
+  },
+  "google_business_profile": {
+    "verified": "2026-12-14",
+    "url": "https://www.google.com/maps?cid=17278441355743478638",
+    "place_feature_id": "0xa55b0aed0cf8d27:0xefc95ade3182436e",
+    "knowledge_graph_id": "/g/11xrgnzh5t",
+    "match_evidence": "Google Maps listing 'Simple Man Plumbing', category Plumber, phone +1 765-860-8667, website simplemanplumbing.tech, hours 'Open 24 hours', owner posts (sump battery backup post dated ~2026-12-13). Service-area listing: the map pin sits at central Indianapolis; no street address is shown.",
+    "rating": {
+      "stars": 5,
+      "review_count": 45,
+      "as_of": "2026-12-14",
+      "source": "Google Maps listing, read 2026-12-14",
+      "update_procedure": "Edit stars, review_count and as_of here, then run the build (npm test). scripts/sync-structured-content.mjs rewrites every data-gbp span on the site and llms-full.txt is regenerated from the pages. Never raise stars or review_count without reading the live profile."
+    },
+    "reviews_quoted": [
+      {
+        "reviewer": "Joseph S.",
+        "posted": "about 2026-12-13",
+        "stars": 5,
+        "text": "Dave and his crew did an excellent job replacing my leaking hot water tank with a new tankless hot water tank. The installation was professional done in a timely manner. I’m extremely satisfied with the work that was done."
+      },
+      {
+        "reviewer": "Nick B.",
+        "posted": "about 2026-12-07",
+        "stars": 5,
+        "text": "Dave is amazing. Quick to response, very knowledgeable, thorough and fair. On top of that his prices are some of the best for the value and service. I’d highly recommend Simple Man Plumbing to anyone!"
+      },
+      {
+        "reviewer": "Angela N.",
+        "posted": "about 2026-11-30",
+        "stars": 5,
+        "text": "Dave is easy to get in touch with, knowledgeable, and reasonably priced."
+      }
+    ],
+    "schema_policy": "Reviews and rating are shown as visible, dated, linked text only. No AggregateRating or Review markup: Google treats a business marking up reviews of itself as self-serving and ineligible.",
+    "refresh_note": "Rating and count are dated. To refresh, follow rating.update_procedure; do not edit the numbers in the pages.",
+    "search_url": "https://www.google.com/search?kgmid=/g/11xrgnzh5t",
+    "owner_link_check": "2026-12-14: the Google Search link the user supplied for the business page decodes to knowledge-graph ID /g/11xrgnzh5t, the same entity as the Maps cid link.",
+    "site_manager_approval": "2026-12-15: the site manager (who runs the website) approved publishing these Google review quotes; owner sign-off is not required for them.",
+    "same_as_policy": "sameAs lists profile pages only. The Google Search kgmid URL is kept here as search_url for reference but is not in sameAs: it is a search results page and duplicates the Maps cid link."
+  },
+  "other_listings_2026_12_14": {
+    "yelp": {
+      "url": "https://www.yelp.com/biz/simple-man-plumbing-fortville",
+      "note": "Same phone in search snippets; lists simplemanplumbing.net (redirects to .tech). Yelp blocks automated readers (checked 2026-12-14 and 2026-12-15), so the listing could not be confirmed directly and is NOT in sameAs. Add it once someone confirms the page in a browser."
+    },
+    "yahoo_local_and_mapquest": "Show the old .net site and a street address; aggregators, not linked. Their reviews mention '19 years of experience', which conflicts with the confirmed 'over eight years' and is not used.",
+    "simplemanplumbing_net": "308-redirects to simplemanplumbing.tech (checked 2026-12-14), so outdated listings that point to .net still land on the site."
+  },
+  "partner_companies": {
+    "publication_status": "APPROVED—SITE MANAGER",
+    "approved": "2026-12-15, directive from Douglas Talley: Dave subcontracts drain cleaning to Indiana Drain Company and lists Precision Sewer Inspections as his partner for inspection work. Restore & Renew Professionals added the same day: the restoration specialist Dave uses (directive from Douglas Talley; listing Simple Man Plumbing on R&R's site in return is planned for the R&R site updates).",
+    "relationship": "IDC and PSI are affiliated companies co-owned by Douglas Talley and Ryan. Simple Man Plumbing is a separate business; it is not co-owned with them. The partnership is not exclusive: IDC and PSI also use other licensed plumbers (Cook and Perry) when a job needs one. Site copy calls them 'partner companies' and must not imply shared ownership with Simple Man Plumbing or exclusivity. Restore & Renew Professionals is an independent restoration company that Simple Man Plumbing works with; no shared ownership was stated, so none is implied.",
+    "indiana_drain_company": {
+      "url": "https://www.indianadraincompany.com/",
+      "services": "Drain clearing and cleaning, hydro jetting, main sewer cleaning, maintenance, excavation, trenchless lining and qualifying sewer repairs; residential and commercial.",
+      "phone": "(317) 620-3858",
+      "how_customers_reach_it": "Through Simple Man Plumbing (call Dave; he sends IDC) or directly.",
+      "source": "indianadraincompany.com, read 2026-12-15"
+    },
+    "precision_sewer_inspections": {
+      "url": "https://precisionsewerinspections.com/",
+      "services": "Sewer camera inspections (HD video, written report within one business day), recurring-blockage investigation, locating, free video second opinion. InterNACHI member.",
+      "phone": "(317) 620-3858",
+      "how_customers_reach_it": "Book directly with PSI (online booking).",
+      "source": "precisionsewerinspections.com, read 2026-12-15"
+    },
+    "restore_and_renew_professionals": {
+      "name": "Restore & Renew Professionals (R&R Professionals)",
+      "url": "https://randrpros.com/",
+      "services": "Water damage cleanup and structural drying, fire and smoke damage, mold remediation, storm damage, reconstruction; insurance-claim help; free estimates and inspections. IICRC trained and certified (WRT, mold, fire, structural drying). Based in Noblesville; serves the Indianapolis metro; 24/7 emergency response.",
+      "phone": "(317) 757-9170",
+      "how_customers_reach_it": "Dave brings R&R in when a leak has caused water damage; customers can also contact R&R directly through its website.",
+      "source": "randrpros.com home page, read 2026-12-15"
+    },
+    "publishing_rules": "Do not publish partner prices on this site (the partners set and change them); link to their sites instead. Do not add partner services to Simple Man Plumbing's structured data as its own offers. Partner phone numbers are not published here, so customers have one number for Simple Man Plumbing. Do not republish partner reviews or ratings.",
+    "where_published": [
+      "public/services.html#partners (section, list items, services-table rows)",
+      "public/index.html FAQs 'Do you clean drains or inspect sewer lines?' and 'Who handles water damage after a leak?' (mirrored into FAQPage schema)",
+      "public/emergency-plumber.html step 'Move valuables and take photos' and public/winter-plumbing-frozen-pipes.html 'If a Pipe Bursts' (link to services.html#partners)",
+      "scripts/generate-ai-discovery.mjs services description"
+    ]
   }
 }

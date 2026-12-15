@@ -39,6 +39,10 @@ const sameAs = [
   "https://www.bbb.org/us/in/fortville/profile/plumber/simple-man-plumbing-llc-0382-90071735",
   "https://www.facebook.com/profile.php?id=61587407382560",
   "https://nextdoor.com/pages/simple-man-plumbing-fortville-in/",
+  // Google Business Profile, verified 2026-12-14 by name, phone, website and 24-hour hours.
+  "https://www.google.com/maps?cid=17278441355743478638",
+  // Profile pages only. The kgmid search URL and the unconfirmed Yelp listing
+  // stay in the registry (google_business_profile, other_listings_2026_12_14).
 ];
 // Locality only: no street address is published (registry: business_identity).
 const businessAddress = {
@@ -151,6 +155,31 @@ function howTos(html) {
 function slug(value) {
   return value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 }
+
+// Google rating: one source of truth in the registry, written into every
+// <span data-gbp="..."> so the visible rating, count and date never drift apart.
+const registry = JSON.parse(await readFile(path.join(siteRoot, "data", "site-facts.json"), "utf8"));
+const googleRating = registry.google_business_profile.rating;
+const ratingText = {
+  rating: googleRating.stars.toFixed(1),
+  count: String(googleRating.review_count),
+  "as-of": new Date(`${googleRating.as_of}T12:00:00Z`).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" }),
+  stars: "&#9733;".repeat(Math.round(googleRating.stars)) + "&#9734;".repeat(5 - Math.round(googleRating.stars)),
+};
+let ratingFiles = 0;
+for (const file of (await readdir(publicDirectory)).filter((name) => name.endsWith(".html"))) {
+  const sourcePath = path.join(publicDirectory, file);
+  const html = await readFile(sourcePath, "utf8");
+  const updated = html.replace(/(<span\b[^>]*\bdata-gbp="([a-z-]+)"[^>]*>)[^<]*(<\/span>)/g, (whole, open, key, close) => {
+    if (!(key in ratingText)) throw new Error(`${file}: unknown data-gbp field "${key}"`);
+    return open + ratingText[key] + close;
+  });
+  if (updated !== html) {
+    await writeFile(sourcePath, updated);
+    ratingFiles += 1;
+  }
+}
+console.log(`Synchronized the Google rating in ${ratingFiles} page(s).`);
 
 const lastModified = sitemapDates(await readFile(path.join(publicDirectory, "sitemap.xml"), "utf8"));
 const files = (await readdir(publicDirectory)).filter((file) => file.endsWith(".html"));
