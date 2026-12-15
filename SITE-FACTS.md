@@ -10,7 +10,7 @@ New or strengthened factual claims need an approved entry in the registry: owner
 
 ## Open items (outside this repository)
 
-1. **Third-party listings still show old details.** BBB: an update was submitted 2026-12-15 and is pending BBB review (https website, `service@` for all email, two water-treatment categories, new description, both licenses; service area and Products & Services not yet included — see `authoritative_sources.bbb_profile` in the registry). Until BBB accepts it, BBB, Yelp, Yahoo Local and MapQuest still list `simplemanplumbing.net`; it 308-redirects to `.tech`, so visitors still arrive, but the listings should be updated. Nextdoor also shows a personal email, old hours and a street address. Only the account owner can change these.
+1. **Third-party listings still show old details.** BBB: an update was submitted 2026-12-15 and is pending BBB review (https website, `service@` for all email, two water-treatment categories, new description, both licenses, service area with Pendleton and Greenwood; Products & Services not yet included — see `authoritative_sources.bbb_profile` in the registry). Until BBB accepts it, BBB, Yelp, Yahoo Local and MapQuest still list `simplemanplumbing.net`; it 308-redirects to `.tech`, so visitors still arrive, but the listings should be updated. Nextdoor also shows a personal email, old hours and a street address. Only the account owner can change these.
 2. **Legal name is not published and not needed.** BBB shows "Simple Man Plumbing LLC" (LLC, incorporated 2025-05-18); the Indiana plumbing-corporation record says "Simple Man Plumbing". Confirm with the Indiana Secretary of State before ever publishing a legal name.
 
 ## Email setup — November 14, 2026
