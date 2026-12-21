@@ -288,12 +288,13 @@ test("each location page names its represented city in content, metadata, and JS
     const city = graphNodes(html).find((node) => includesType(node, "Service"))?.areaServed?.name;
 
     assert.ok(city, `${file} must expose a represented city in its Service schema`);
-    assert.match(title, new RegExp(escapeForRegex(city.replace("the ", "")), "i"), `${file} title must identify its represented city`);
-    const searchableCity = city.replace("the ", "");
-    assert.match(visibleText(html), new RegExp(`\\b${escapeForRegex(searchableCity)}\\b`, "i"), `${file} must mention ${city} in visible content`);
-    assert.match(readMetaContent(html, "name", "description"), new RegExp(`\\b${escapeForRegex(searchableCity)}\\b`, "i"), `${file} description must mention ${city}`);
-    assert.match(readMetaContent(html, "property", "og:title"), new RegExp(`\\b${escapeForRegex(searchableCity)}\\b`, "i"), `${file} Open Graph title must mention ${city}`);
-    assert.match(readMetaContent(html, "property", "og:description"), new RegExp(`\\b${escapeForRegex(searchableCity)}\\b`, "i"), `${file} Open Graph description must mention ${city}`);
+    // "Keystone at the Crossing" may be written with or without "the".
+    assert.match(title, new RegExp(escapeForRegex(city).replace("the ", "(?:the )?"), "i"), `${file} title must identify its represented city`);
+    const cityPattern = escapeForRegex(city).replace("the ", "(?:the )?");
+    assert.match(visibleText(html), new RegExp(`\\b${cityPattern}\\b`, "i"), `${file} must mention ${city} in visible content`);
+    assert.match(readMetaContent(html, "name", "description"), new RegExp(`\\b${cityPattern}\\b`, "i"), `${file} description must mention ${city}`);
+    assert.match(readMetaContent(html, "property", "og:title"), new RegExp(`\\b${cityPattern}\\b`, "i"), `${file} Open Graph title must mention ${city}`);
+    assert.match(readMetaContent(html, "property", "og:description"), new RegExp(`\\b${cityPattern}\\b`, "i"), `${file} Open Graph description must mention ${city}`);
 
     const structuredData = graphNodes(html);
     assert.ok(
@@ -823,4 +824,32 @@ test("the site opens in dark mode unless the visitor chose light", async () => {
   assert.doesNotMatch(script, /prefers-color-scheme/, "the theme must not follow the device setting");
   assert.match(script, /applyTheme\(savedTheme\(\) \|\| defaultTheme\(\)\)/, "a saved choice wins, otherwise the default applies");
   assert.match(script, /function defaultTheme\(\) \{ return 'dark'; \}/, "the default theme is dark");
+});
+
+test("the layout-preview control stays hidden from visitors", async () => {
+  const script = await readFile(path.join(publicDirectory, "tvds.js"), "utf8");
+  assert.match(script, /if \(fromUrl\(\) \|\| stored\(\)\) \{\s*var sw = document\.createElement\('div'\);/, "the M/T/D switch appears only with ?tvds= or a stored preview override");
+});
+
+test("each tracked search has a page that targets it, and no page targets a partner's lane", async () => {
+  // Tracked searches for Simple Man Plumbing (Legacy Marketing Google Search pack, 2026-12-18).
+  const tracked = {
+    "plumber-fortville.html": /Plumber in Fortville/i,
+    "water-heater-replacement.html": /Water Heater/i,
+    "flood-prevention-sump-pumps.html": /Sump Pump/i,
+    "gas-line-plumber.html": /Gas Line Plumber/i,
+  };
+  for (const [file, pattern] of Object.entries(tracked)) {
+    const html = await readFile(path.join(publicDirectory, file), "utf8");
+    assert.match(/<title>([\s\S]*?)<\/title>/i.exec(html)?.[1] ?? "", pattern, `${file} title must target its tracked search`);
+  }
+  const services = await readFile(path.join(publicDirectory, "services.html"), "utf8");
+  assert.match(services, /href="gas-line-plumber\.html"/, "the services page must link the gas line page");
+
+  // Drain cleaning and hydro jetting belong to Indiana Drain Company; sewer camera inspection to Precision Sewer Inspections.
+  for (const file of (await readdir(publicDirectory)).filter((name) => name.endsWith(".html"))) {
+    const html = await readFile(path.join(publicDirectory, file), "utf8");
+    const heads = [/<title>([\s\S]*?)<\/title>/i.exec(html)?.[1] ?? "", /<h1\b[^>]*>([\s\S]*?)<\/h1>/i.exec(html)?.[1] ?? ""].join(" ");
+    assert.doesNotMatch(heads, /drain cleaning|hydro ?jetting|sewer (scope|camera|inspection)/i, `${file} must not target a partner's search`);
+  }
 });
