@@ -89,6 +89,10 @@
     (headerRow || document.body).appendChild(themeToggle);
     applyTheme(doc.getAttribute('data-theme') || defaultTheme());
 
+    // The layout-preview control is a site-manager tool, not something visitors should see.
+    // It appears only when a page is opened with ?tvds=mobile|tablet|desktop, or while a
+    // preview override chosen that way is still stored (so it can be switched back off).
+    if (fromUrl() || stored()) {
     var sw = document.createElement('div');
     sw.className = 'tvds-switch';
     sw.setAttribute('role', 'group');
@@ -105,6 +109,7 @@
       sw.appendChild(b);
     });
     document.body.appendChild(sw);
+    }
 
     // mobile bottom nav (injected so all 15 pages get it without markup edits)
     var nav = document.createElement('nav');

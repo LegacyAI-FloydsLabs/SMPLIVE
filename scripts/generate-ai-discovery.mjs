@@ -17,6 +17,7 @@ const pageDescriptions = {
   "prices.html": "Owner-published installed prices (as of December 2026) for water heaters, tankless, softeners, iron removers, and reverse osmosis, with what each price includes.",
   "water-heater-replacement.html": "Bradford White tank water heater replacement: installed prices, venting options, warning signs, and Indianapolis permit rules.",
   "tankless-water-heater.html": "Tankless water heater installation: installed price, venting, gas-supply and hard-water considerations.",
+  "gas-line-plumber.html": "Gas and appliance lines: stoves, dryers, fireplaces, and gas water heater connections, with permits pulled where required.",
   "water-softener-installation.html": "Puritan water softener installation: installed prices, sizing, and published local water-hardness figures.",
   "water-filtration.html": "Puritan iron removers and reverse osmosis drinking-water systems: installed prices and when each fits.",
   "emergency-plumber.html": "24/7 emergency plumbing for Indianapolis-area homes: what to do first, common emergencies, and what happens when you call.",

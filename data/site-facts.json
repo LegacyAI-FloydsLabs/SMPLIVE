@@ -675,5 +675,49 @@
       "public/emergency-plumber.html step 'Move valuables and take photos' and public/winter-plumbing-frozen-pipes.html 'If a Pipe Bursts' (link to services.html#partners)",
       "scripts/generate-ai-discovery.mjs services description"
     ]
+  },
+  "google_search_pack_2026_12_21": {
+    "source": "Google Drive, created 2026-12-18: 'Legacy Marketing — Google Search Agent Team (branded)' v0.3.3 and 'google-search-visibility-team' v0.5.0. Applied by the site manager's direction (Douglas Talley, 2026-12-21), which is the approval for these exact site changes.",
+    "tracked_searches": [
+      "plumber Fortville",
+      "water heater repair Indianapolis northside",
+      "sump pump installation",
+      "gas line plumber",
+      "plumber near me (north Indy)"
+    ],
+    "lane_rule": "Drain cleaning and hydro jetting belong to Indiana Drain Company; sewer camera inspection to Precision Sewer Inspections. This site names them as partners but never targets their searches (enforced by tests).",
+    "checks_passed": [
+      "No AggregateRating or Review markup on own pages",
+      "No street address in markup (service-area business)",
+      "One JSON-LD graph, breadcrumbs, and canonical on every indexable page",
+      "Every sitemap URL returns 200 with no redirect; .net, http, www and /index.html each reach the apex in one hop",
+      "Every area page has 17 or more sentences no other area page has (rule: at least 3)",
+      "No promise of FAQ rich results anywhere (Google dropped them 2026-05-07)"
+    ],
+    "change_log": [
+      {
+        "change": "New page /gas-line-plumber.html for the tracked search 'gas line plumber' (offering 'Gas & appliance lines: Stove, Dryer, Fireplace' and 'Permitting & inspections: We pull, we attend' from services.html; no new price, timing or guarantee claims). Linked from services.html, tankless-water-heater.html and every footer.",
+        "applied": "2026-12-21",
+        "measure": "Search Console impressions and clicks for gas line queries to this page",
+        "look_again_on": "2027-01-18"
+      },
+      {
+        "change": "Keystone page title and description use the full name 'Keystone at the Crossing' (was 'Keystone at Crossing').",
+        "applied": "2026-12-21",
+        "measure": "Clicks and CTR for the Keystone page",
+        "look_again_on": "2027-01-18"
+      },
+      {
+        "change": "The M/T/D layout-preview control is hidden from visitors; it appears only with ?tvds=mobile|tablet|desktop or while such an override is stored (finding from the branded pack, seen on the contact page 2026-12-18).",
+        "applied": "2026-12-21",
+        "measure": "Visual check of the live contact page",
+        "look_again_on": "2026-12-22"
+      }
+    ],
+    "blocked_owner_steps": [
+      "Search Console, Business Profile performance and Analytics data were not available to this session, so no query-level audit, weekly review or report was run (UNKNOWN, not zero).",
+      "Water heater repair: the tracked search says 'repair' but the site only describes replacement. If Dave repairs water heaters (elements, thermostats, valves), record that offering here and the water heater page can add a repair section.",
+      "Business Profile website link: consider tagging it (for example ?utm_source=google&utm_medium=organic&utm_campaign=gbp) so profile visits can be told apart in Analytics. This is a profile edit the owner makes in Business Profile."
+    ]
   }
 }
