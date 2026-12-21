@@ -1,9 +1,9 @@
-# AI-search readiness review — experimental demo
+# AI-search readiness review
 
 **Reviewed:** August 17, 2026  
-**Scope:** The experimental Simple Man Plumbing copy in this repository. This is a review record, not a deployment authorization.
+**Scope:** The Simple Man Plumbing site in this repository, which is the live public site at https://simplemanplumbing.tech/ (made the permanent canonical host by owner directive, 2026-11-04). At the August review it was still an experimental copy. This is a review record, not a deployment authorization.
 
-## What is ready for demo review
+## What was ready at review
 
 | Standard area | Experimental implementation | Evidence |
 | --- | --- | --- |
@@ -14,7 +14,7 @@
 | Flood and sump-pump discovery | A dedicated, plainly titled guide covers system checks, drainage, discharge routing, backwater valves, backup considerations, and safety boundaries. Every represented service-area page links to it through distinct local copy. | `public/flood-prevention-sump-pumps.html`; `public/plumber-*.html` |
 | Metadata and canonicals | Indexable pages use self-referencing canonical URLs, and internal home links point to the canonical root rather than `index.html`; visible title/description, WebPage schema, Open Graph, and Twitter values are synchronized. Core pages name their Indianapolis plumbing relevance directly. | `scripts/sync-structured-content.mjs`; automated checks |
 | Crawl hygiene | The sitemap contains all indexable HTML pages once, with current modification dates. The custom 404 links visitors back into the site and is deliberately `noindex, follow`. | `public/sitemap.xml`, `public/404.html` |
-| Provenance | The repository has a facts registry and distinguishes owner-confirmed/authoritative facts from copied demo claims. | `SITE-FACTS.md`, `data/site-facts.json` |
+| Provenance | The repository has a facts registry and distinguishes owner-confirmed/authoritative facts from claims copied from the original site. | `SITE-FACTS.md`, `data/site-facts.json` |
 
 ## Fact decisions still reserved for the owner
 
@@ -22,7 +22,7 @@ The full standard calls for these fields, but they should not be guessed or pull
 
 | Needed decision | Why it is held | What would resolve it |
 | --- | --- | --- |
-| Legal business name and public mailing/street address | The demo does not establish a customer-facing address or the exact legal name to publish. | Owner-approved NAP record |
+| Legal business name and public mailing/street address | The site does not establish a customer-facing address or the exact legal name to publish. | Owner-approved NAP record |
 | Coordinates and location-specific postal codes | They need to correspond to an address or real office, not an inferred service area. | Approved public address/location policy |
 | ~~Operating hours and emergency-contact policy~~ | **Resolved.** Owner supplied "Monday–Friday, 8 a.m.–5 p.m. Visits by appointment." on 2026-09-16; the 24/7 and visit-window wording was removed. Visible text and JSON-LD agree (re-checked 2026-11-13). | — |
 | Reviews (`sameAs` partly resolved) | The exact BBB profile was verified and added as `sameAs` on 2026-09-16. No review records exist, so no rating markup. | At least five verifiable reviews before rating markup |
