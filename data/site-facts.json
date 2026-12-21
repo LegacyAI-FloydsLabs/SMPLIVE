@@ -25,12 +25,12 @@
     "decision": "The apex .tech host is the permanent canonical. SimpleManPlumbing.net was never recovered and is no longer counted on; .tech, originally an interim host, is now permanent.",
     "source": "Owner directive, 2026-11-04"
   },
-  "registry_version": "0.3.0",
+  "registry_version": "0.3.1",
   "snapshot_date": "2026-08-17",
   "scope": "Records what the public site states and the evidence behind each claim. Entries marked APPROVED cite an owner directive or a named source with its check date; others remain unverified.",
-  "publication_rule": "Existing public-demo claims may be reproduced consistently in generated materials. New or strengthened factual claims require an owner confirmation or authoritative source recorded here.",
+  "publication_rule": "Claims already on the live site may be reproduced consistently in generated materials. New or strengthened factual claims require an owner confirmation or authoritative source recorded here.",
   "status_legend": {
-    "APPROVED—CURRENT DEMO COPY": "Existing visible demo content that may be reproduced consistently while the demo is under review.",
+    "APPROVED—CURRENT SITE COPY": "Existing visible content on the live site that may be reproduced consistently.",
     "APPROVED—AUTHORITATIVE SOURCE": "A fact confirmed by a named government or first-party source and safe to use for the stated purpose.",
     "UNVERIFIED—DO NOT PUBLISH": "Observed in the copied site but not confirmed by the owner or an authoritative source. Keep out of new or regenerated public material.",
     "MISSING—DO NOT INVENT": "No usable value was found in the copied site. Supply an owner-confirmed or authoritative value before publishing.",
@@ -419,7 +419,7 @@
       "labor": "1-year workmanship guarantee."
     },
     "search_markup": "Not published as Offer, OfferCatalog, or priceRange markup. The owner has not approved an effective-date window or terms for machine-readable offers; scripts/sync-structured-content.mjs keeps OfferCatalog out of services.html.",
-    "history": "The $89–$22,000 ranges copied from the original demo site were retired before 2026-11-13 and are not used."
+    "history": "The $89–$22,000 ranges copied from the original site were retired before 2026-11-13 and are not used."
   },
   "claims_requiring_evidence": {
     "experience_and_owner_led_practice": {
